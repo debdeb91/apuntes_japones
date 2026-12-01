@@ -128,13 +128,37 @@ const sheet=$("sheet"),sc=$("script"),gs=$("grp");
 let cvs=[];
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function pen(c){
-  const x=c.getContext("2d");let d=false,l=null;
-  const fit=()=>{const r=c.getBoundingClientRect(),p=Math.max(1,devicePixelRatio||1);c.width=r.width*p;c.height=r.height*p;x.setTransform(p,0,0,p,0,0);x.lineWidth=2.6;x.lineCap=x.lineJoin="round";x.strokeStyle=x.fillStyle="#292725"};
+  const x=c.getContext("2d",{desynchronized:true,alpha:true});
+  const BASE=2.6;let d=false,rect=null,p1=null,m0=null,w=BASE;
+  const fit=()=>{const r=c.getBoundingClientRect(),p=Math.max(1,devicePixelRatio||1);c.width=r.width*p;c.height=r.height*p;x.setTransform(p,0,0,p,0,0);x.lineWidth=BASE;x.lineCap=x.lineJoin="round";x.strokeStyle=x.fillStyle="#292725"};
   requestAnimationFrame(fit);
-  const pt=e=>{const r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
-  c.onpointerdown=e=>{e.preventDefault();c.setPointerCapture(e.pointerId);d=true;l=pt(e);x.beginPath();x.arc(l.x,l.y,.9,0,7);x.fill()};
-  c.onpointermove=e=>{if(!d)return;e.preventDefault();const p=pt(e);x.beginPath();x.moveTo(l.x,l.y);x.lineTo(p.x,p.y);x.stroke();l=p};
-  c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>{d=false};
+  const pt=e=>({x:e.clientX-rect.left,y:e.clientY-rect.top,t:e.pointerType==="pen"&&e.pressure>0?.55+e.pressure*.9:1});
+  const seg=p=>{
+    const m={x:(p1.x+p.x)/2,y:(p1.y+p.y)/2};
+    w+=(BASE*p.t-w)*.35;
+    x.lineWidth=w;x.beginPath();x.moveTo(m0.x,m0.y);x.quadraticCurveTo(p1.x,p1.y,m.x,m.y);x.stroke();
+    m0=m;p1=p;
+  };
+  c.onpointerdown=e=>{
+    e.preventDefault();
+    rect=c.getBoundingClientRect();
+    try{c.setPointerCapture(e.pointerId)}catch(_){}
+    d=true;p1=pt(e);m0=p1;w=BASE*p1.t;
+    x.beginPath();x.arc(p1.x,p1.y,w/2,0,7);x.fill();
+  };
+  c.onpointermove=e=>{
+    if(!d)return;
+    e.preventDefault();
+    const list=e.getCoalescedEvents?e.getCoalescedEvents():null;
+    const evs=list&&list.length?list:[e];
+    for(const ev of evs)seg(pt(ev));
+  };
+  const end=e=>{
+    if(!d)return;
+    d=false;
+    x.lineWidth=w;x.beginPath();x.moveTo(m0.x,m0.y);x.lineTo(p1.x,p1.y);x.stroke();
+  };
+  c.onpointerup=c.onpointercancel=c.onlostpointercapture=end;
   c.oncontextmenu=e=>e.preventDefault();
   c._clear=()=>x.clearRect(0,0,c.width,c.height);cvs.push(c);
 }
