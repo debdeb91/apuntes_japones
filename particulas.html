@@ -115,6 +115,20 @@ h1 {
   border-top: 1px solid var(--line);
 }
 
+.particle-note {
+  padding: 10px 14px;
+  border-top: 2px solid var(--line);
+  background: var(--pale);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.particle-symbol.two {
+  flex-direction: column;
+  font-size: 30px;
+  line-height: 1.15;
+}
+
 .example-cell {
   min-width: 0;
   padding: 13px 11px;
@@ -159,6 +173,8 @@ h1 {
   }
 
   .particle-symbol { font-size: 37px; }
+  .particle-symbol.two { font-size: 24px; }
+  .particle-note { font-size: 12px; padding: 9px 10px; }
   .particle-description {
     padding: 12px;
     font-size: 13px;
@@ -239,7 +255,7 @@ nav a.active {
   <div class="particle-heading">
     <div class="particle-symbol">は</div>
     <div class="particle-description">
-      Presenta el tema del que hablamos, sirve para saber de quién o qué. Suele coincidir con el sujeto.
+      Presenta el tema del que hablamos, sirve para saber de quién o qué. Suele coincidir con el sujeto. Como partícula se lee /wa/.
     </div>
   </div>
   <div class="example">
@@ -256,13 +272,28 @@ nav a.active {
       <div class="example-text">Soy española.</div>
     </div>
   </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">たなかさんはせんせいです。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Tanaka-san wa sensei desu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">El señor Tanaka es profesor.</div>
+    </div>
+  </div>
+  <div class="particle-note"><b>は vs が:</b> は marca el tema, lo que ya se conoce o de lo que se va a hablar; が presenta información nueva o responde a «¿quién?». Se ve mejor en la tarjeta de が.</div>
 </section>
 
 <section class="particle-card">
   <div class="particle-heading">
     <div class="particle-symbol">か</div>
     <div class="particle-description">
-      Interrogativa, se coloca al final de la oración, sustituye el signo de interrogación.
+      Interrogativa, se coloca al final de la oración, sustituye el signo de interrogación. También une opciones con el sentido de «o».
     </div>
   </div>
   <div class="example">
@@ -277,6 +308,20 @@ nav a.active {
     <div class="example-cell">
       <span class="example-label">Español</span>
       <div class="example-text">¿Cómo te llamas?</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">おちゃかみずですか。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Ocha ka mizu desu ka?</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">¿Té o agua?</div>
     </div>
   </div>
 </section>
@@ -308,7 +353,7 @@ nav a.active {
   <div class="particle-heading">
     <div class="particle-symbol">を</div>
     <div class="particle-description">
-      Indica el complemento directo (sustantivo), se pronuncia como /o/, en respuestas cortas se omite.
+      Indica el complemento directo (sustantivo), se pronuncia como /o/, en respuestas cortas se omite. También indica el lugar por donde se pasa o se recorre.
     </div>
   </div>
   <div class="example">
@@ -325,13 +370,27 @@ nav a.active {
       <div class="example-text">Bebo té.</div>
     </div>
   </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">こうえんをさんぽします。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Kōen wo sanpo shimasu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Paseo por el parque.</div>
+    </div>
+  </div>
 </section>
 
 <section class="particle-card">
   <div class="particle-heading">
     <div class="particle-symbol">も</div>
     <div class="particle-description">
-      Indica que algo o alguien comparte una característica o situación que ya se ha mencionado, se sustituye por は (también).
+      Indica que algo o alguien comparte una característica o situación que ya se ha mencionado (también). Sustituye a は, が y を; con に, で y と se coloca detrás: にも, でも, とも.
     </div>
   </div>
   <div class="example">
@@ -348,13 +407,41 @@ nav a.active {
       <div class="example-text">Yo también soy española.</div>
     </div>
   </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">ねこもすきです。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Neko mo suki desu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">También me gustan los gatos. (sustituye a が)</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">とうきょうにもいきます。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Tōkyō ni mo ikimasu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">También voy a Tokio. (にも)</div>
+    </div>
+  </div>
 </section>
 
 <section class="particle-card">
   <div class="particle-heading">
     <div class="particle-symbol">に</div>
     <div class="particle-description">
-      Indica donde vive o está algo, destino/dirección, momento concreto (horario).
+      Indica donde vive o está algo (con あります / います), destino/dirección, momento concreto (horario) y la persona que recibe algo (objeto indirecto).
     </div>
   </div>
   <div class="example">
@@ -371,13 +458,56 @@ nav a.active {
       <div class="example-text">Mi hermana mayor vive en Osaka.</div>
     </div>
   </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">へやにねこがいます。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Heya ni neko ga imasu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Hay un gato en la habitación.</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">しちじにおきます。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Shichi-ji ni okimasu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Me levanto a las 7.</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">ともだちにあげます。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Tomodachi ni agemasu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Se lo doy a un amigo.</div>
+    </div>
+  </div>
+  <div class="particle-note"><b>に vs で:</b> に indica dónde <i>está</i> algo o alguien; で indica dónde <i>ocurre</i> una acción. こうえんにいます (estoy en el parque) / こうえんであそびます (juego en el parque).</div>
 </section>
 
 <section class="particle-card">
   <div class="particle-heading">
     <div class="particle-symbol">で</div>
     <div class="particle-description">
-      Indica el lugar donde ocurre una acción.
+      Indica el lugar donde ocurre una acción. También indica el medio o instrumento con el que se hace algo (transporte, utensilio, idioma).
     </div>
   </div>
   <div class="example">
@@ -394,6 +524,49 @@ nav a.active {
       <div class="example-text">Estudio en la escuela.</div>
     </div>
   </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">でんしゃでいきます。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Densha de ikimasu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Voy en tren.</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">はしでたべます。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Hashi de tabemasu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Como con palillos.</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">にほんごではなします。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Nihongo de hanashimasu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Hablo en japonés.</div>
+    </div>
+  </div>
+  <div class="particle-note"><b>に vs で:</b> に = dónde está algo; で = dónde ocurre una acción (ver también la tarjeta de に).</div>
 </section>
 
 <section class="particle-card">
@@ -431,6 +604,21 @@ nav a.active {
       <div class="example-text">Para mi querida madre. (dedicatoria)</div>
     </div>
   </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">ははへのてがみです。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Haha e no tegami desu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Es una carta para mi madre. (への)</div>
+    </div>
+  </div>
+  <div class="particle-note">Con destinos, へ y に suelen ser intercambiables (にほんにいきます). へ pone el foco en la dirección y に en el punto de llegada. Para destinatarios de cartas y dedicatorias se usa へ.</div>
 </section>
 
 <section class="particle-card">
@@ -454,13 +642,28 @@ nav a.active {
       <div class="example-text">Mi padre y mi madre.</div>
     </div>
   </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">ともだちとがっこうへいきます。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Tomodachi to gakkō e ikimasu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Voy a la escuela con un amigo.</div>
+    </div>
+  </div>
+  <div class="particle-note">と enumera exactamente los elementos que se nombran; para una lista no completa se usa や.</div>
 </section>
 
 <section class="particle-card">
   <div class="particle-heading">
     <div class="particle-symbol">が</div>
     <div class="particle-description">
-      Indica el sujeto o introduce información nueva.
+      Indica el sujeto o introduce información nueva. También acompaña a verbos y adjetivos de gusto y capacidad: すきです, わかります, できます, あります / います.
     </div>
   </div>
   <div class="example">
@@ -477,6 +680,212 @@ nav a.active {
       <div class="example-text">Sé japonés.</div>
     </div>
   </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">ねこがすきです。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Neko ga suki desu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Me gustan los gatos.</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">にほんごがわかります。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Nihongo ga wakarimasu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Entiendo japonés.</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">たなかさんがきました。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Tanaka-san ga kimashita.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Ha venido el señor Tanaka. (información nueva)</div>
+    </div>
+  </div>
+  <div class="particle-note"><b>は vs が:</b> は = tema conocido; が = información nueva o respuesta a «¿quién?».</div>
+</section>
+
+<section class="particle-card">
+  <div class="particle-heading">
+    <div class="particle-symbol">や</div>
+    <div class="particle-description">
+      Une sustantivos como «y», pero en una lista no completa: hay más cosas además de las mencionadas («y cosas así»). Con と la lista es exacta.
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">りんごやみかんをかいます。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Ringo ya mikan wo kaimasu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Compro manzanas, mandarinas (y otras cosas).</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">りんごとみかんをかいます。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Ringo to mikan wo kaimasu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Compro (solo) manzanas y mandarinas. (con と, para comparar)</div>
+    </div>
+  </div>
+</section>
+
+<section class="particle-card">
+  <div class="particle-heading">
+    <div class="particle-symbol two"><span>から</span><span>まで</span></div>
+    <div class="particle-description">
+      から = desde (tiempo, lugar u origen); まで = hasta. Suelen ir juntas en horarios y trayectos.
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">くじからごじまでです。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Kuji kara goji made desu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Es de 9 a 5. (horario)</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">とうきょうからきました。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Tōkyō kara kimashita.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Vengo de Tokio.</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">うちからがっこうまであるきます。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Uchi kara gakkō made arukimasu.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Camino de casa a la escuela.</div>
+    </div>
+  </div>
+</section>
+
+<section class="particle-card">
+  <div class="particle-heading">
+    <div class="particle-symbol">よ</div>
+    <div class="particle-description">
+      Va al final de la oración. Das una información que el otro quizá no sabe, o enfatizas lo que dices («te lo digo», «¡eh!»).
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">おいしいですよ。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Oishii desu yo.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">¡Está rico, eh!</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">あしたはやすみですよ。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Ashita wa yasumi desu yo.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Mañana es día libre, ¿sabes?</div>
+    </div>
+  </div>
+</section>
+
+<section class="particle-card">
+  <div class="particle-heading">
+    <div class="particle-symbol">ね</div>
+    <div class="particle-description">
+      Va al final de la oración. Busca el acuerdo o la confirmación del otro («¿verdad?», «¿no?»).
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">いいてんきですね。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Ii tenki desu ne.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Hace buen tiempo, ¿no?</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">おいしいですね。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Oishii desu ne.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Está rico, ¿verdad?</div>
+    </div>
+  </div>
+  <div class="particle-note">よ y ね pueden combinarse (よね) para confirmar algo que crees que es cierto: おいしいですよね。</div>
 </section>
 
 </main>
