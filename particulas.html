@@ -111,6 +111,10 @@ h1 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.example + .example {
+  border-top: 1px solid var(--line);
+}
+
 .example-cell {
   min-width: 0;
   padding: 13px 11px;
@@ -396,7 +400,7 @@ nav a.active {
   <div class="particle-heading">
     <div class="particle-symbol">へ</div>
     <div class="particle-description">
-      Indica dirección, se usa con verbos de movimiento.
+      Indica dirección, se usa con verbos de movimiento. También indica el destinatario (para / dirigido a) en cartas y dedicatorias. Como partícula se lee /e/.
     </div>
   </div>
   <div class="example">
@@ -411,6 +415,20 @@ nav a.active {
     <div class="example-cell">
       <span class="example-label">Español</span>
       <div class="example-text">Voy a Japón.</div>
+    </div>
+  </div>
+  <div class="example">
+    <div class="example-cell">
+      <span class="example-label">Japonés</span>
+      <div class="example-text japanese">だいすきなははへ。</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Romaji</span>
+      <div class="example-text">Daisuki na haha e.</div>
+    </div>
+    <div class="example-cell">
+      <span class="example-label">Español</span>
+      <div class="example-text">Para mi querida madre. (dedicatoria)</div>
     </div>
   </div>
 </section>
