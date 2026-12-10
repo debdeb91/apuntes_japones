@@ -295,6 +295,11 @@ html { scroll-behavior: smooth; }
 @media print{.side{display:none}}
 </style>
 <style>.word-table td.ico{padding:4px 6px;line-height:0}.pic{display:block;width:58px;height:58px;margin:0 auto;border-radius:50%;overflow:hidden;border:2px solid #fff;box-shadow:0 1px 5px rgba(120,70,100,.28)}.pic img{display:block;width:100%;height:100%;object-fit:contain}.gico{display:inline-block;vertical-align:middle;margin-right:6px;line-height:0}.gico .pic{width:30px;height:30px;border-width:1.5px}.cico{display:block;line-height:0;margin:0 auto 3px}.cico .pic{width:38px;height:38px}</style>
+<style>
+.subhead{margin:16px 0 8px;padding:5px 9px;background:var(--pale);border-left:4px solid var(--pink);font-size:14px;font-weight:bold;color:#59434e}
+.usos p{margin:7px 0;font-size:14px;line-height:1.5}
+.word-table td.japanese b{font-family:Arial,sans-serif;font-size:13px;color:#8e5871;margin-right:6px}
+</style>
 </head>
 
 <body>
@@ -336,7 +341,7 @@ html { scroll-behavior: smooth; }
 <input class="search" id="q" type="search" placeholder="Buscar…" aria-label="Buscar" autocomplete="off">
 <aside class="index" aria-label="Índice">
   <h2>Índice</h2>
-  <p class="count">60 palabras</p>
+  <p class="count">79 palabras</p>
   <div class="chips" style="--n:2">
     <a href="#g0"><span class="cico"><span class="pic" style="background:#d9e8ff"><img src="img/familia/ryoshin.webp" alt="" width="38" height="38"></span></span><small>Padres</small></a>
     <a href="#g1"><span class="cico"><span class="pic" style="background:#d6f3f0"><img src="img/familia/kyodai.webp" alt="" width="38" height="38"></span></span><small>Hermanos</small></a>
@@ -347,6 +352,7 @@ html { scroll-behavior: smooth; }
     <a href="#g6"><span class="cico"><span class="pic" style="background:#d6f3f0"><img src="img/familia/oi.webp" alt="" width="38" height="38"></span></span><small>Nietos y sobrinos</small></a>
     <a href="#g7"><span class="cico"><span class="pic" style="background:#ffd6e4"><img src="img/familia/kazoku.webp" alt="" width="38" height="38"></span></span><small>La familia</small></a>
     <a href="#g8"><span class="cico"><span class="pic" style="background:#fff0c2"><img src="img/familia/gikei.webp" alt="" width="38" height="38"></span></span><small>Familia política</small></a>
+    <a href="#usos"><small>Humilde y educada</small></a>
   </div>
 </aside>
 </div>
@@ -355,7 +361,7 @@ html { scroll-behavior: smooth; }
 <section class="sheet-section">
 <h2 class="section-title">Familia · <span class="jp">かぞく</span></h2>
 
-<table class="word-table left">
+<table class="word-table left" id="tabla">
 <colgroup><col style="width:76px"><col style="width:30%"><col style="width:26%"><col></colgroup>
 <thead>
 <tr><th></th><th>Hiragana</th><th>Rōmaji</th><th>Español</th></tr>
@@ -385,6 +391,8 @@ html { scroll-behavior: smooth; }
 <tr><td class="ico"><span class="pic" style="background:#ffe0cc"><img src="img/familia/goshimai.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">ごしまい</td><td class="romaji">goshimai</td><td class="spanish">hermanas (de otra persona)</td></tr>
 <tr><td class="ico"><span class="pic" style="background:#e0f5d8"><img src="img/familia/hitorikko.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">ひとりっこ</td><td class="romaji">hitorikko</td><td class="spanish">hijo único</td></tr>
 <tr><td class="ico"><span class="pic" style="background:#ffd6e4"><img src="img/familia/futago.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">ふたご</td><td class="romaji">futago</td><td class="spanish">gemelos</td></tr>
+<tr><td class="ico"></td><td class="japanese">いふきょうだい</td><td class="romaji">ifu kyōdai</td><td class="spanish">medios hermanos (por parte de madre)</td></tr>
+<tr><td class="ico"></td><td class="japanese">いぼきょうだい</td><td class="romaji">ibo kyōdai</td><td class="spanish">medios hermanos (por parte de padre)</td></tr>
 <tr><td class="group" id="g2" colspan="4"><span class="gico"><span class="pic" style="background:#e0f5d8"><img src="img/familia/sofu.webp" alt="" width="38" height="38"></span></span> Abuelos</td></tr>
 <tr><td class="ico"><span class="pic" style="background:#e0f5d8"><img src="img/familia/sofu.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">そふ</td><td class="romaji">sofu</td><td class="spanish">(mi) abuelo</td></tr>
 <tr><td class="ico"><span class="pic" style="background:#d9e8ff"><img src="img/familia/sobo.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">そぼ</td><td class="romaji">sobo</td><td class="spanish">(mi) abuela</td></tr>
@@ -396,12 +404,19 @@ html { scroll-behavior: smooth; }
 <tr><td class="ico"><span class="pic" style="background:#e0f5d8"><img src="img/familia/ojisan.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">おじさん</td><td class="romaji">ojisan</td><td class="spanish">tío (de otra persona)</td></tr>
 <tr><td class="ico"><span class="pic" style="background:#e0f5d8"><img src="img/familia/obasan.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">おばさん</td><td class="romaji">obasan</td><td class="spanish">tía (de otra persona)</td></tr>
 <tr><td class="ico"><span class="pic" style="background:#fbd9ef"><img src="img/familia/itoko.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">いとこ</td><td class="romaji">itoko</td><td class="spanish">primo/prima</td></tr>
+<tr><td class="ico"></td><td class="japanese">いとこさん</td><td class="romaji">itoko-san</td><td class="spanish">primo/prima (de otra persona)</td></tr>
 <tr><td class="group" id="g4" colspan="4"><span class="gico"><span class="pic" style="background:#ffd6e4"><img src="img/familia/fufu.webp" alt="" width="38" height="38"></span></span> Pareja</td></tr>
 <tr><td class="ico"><span class="pic" style="background:#ffe0cc"><img src="img/familia/otto.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">おっと</td><td class="romaji">otto</td><td class="spanish">(mi) marido</td></tr>
 <tr><td class="ico"><span class="pic" style="background:#e0f5d8"><img src="img/familia/tsuma.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">つま</td><td class="romaji">tsuma</td><td class="spanish">(mi) esposa</td></tr>
 <tr><td class="ico"><span class="pic" style="background:#fff0c2"><img src="img/familia/goshujin.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">ごしゅじん</td><td class="romaji">goshujin</td><td class="spanish">marido (de otra persona)</td></tr>
 <tr><td class="ico"><span class="pic" style="background:#d9e8ff"><img src="img/familia/okusan.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">おくさん</td><td class="romaji">okusan</td><td class="spanish">esposa (de otra persona)</td></tr>
 <tr><td class="ico"><span class="pic" style="background:#ffd6e4"><img src="img/familia/fufu.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">ふうふ</td><td class="romaji">fūfu</td><td class="spanish">matrimonio</td></tr>
+<tr><td class="ico"></td><td class="japanese">かのじょ</td><td class="romaji">kanojo</td><td class="spanish">(mi) novia</td></tr>
+<tr><td class="ico"></td><td class="japanese">かのじょさん</td><td class="romaji">kanojo-san</td><td class="spanish">novia (de otra persona)</td></tr>
+<tr><td class="ico"></td><td class="japanese">かれし</td><td class="romaji">kareshi</td><td class="spanish">(mi) novio</td></tr>
+<tr><td class="ico"></td><td class="japanese">かれしさん</td><td class="romaji">kareshi-san</td><td class="spanish">novio (de otra persona)</td></tr>
+<tr><td class="ico"></td><td class="japanese">パートナー</td><td class="romaji">pātonā</td><td class="spanish">pareja</td></tr>
+<tr><td class="ico"></td><td class="japanese">ごふうふ</td><td class="romaji">gofūfu</td><td class="spanish">matrimonio (de otra persona)</td></tr>
 <tr><td class="group" id="g5" colspan="4"><span class="gico"><span class="pic" style="background:#eadcff"><img src="img/familia/musuko.webp" alt="" width="38" height="38"></span></span> Hijos</td></tr>
 <tr><td class="ico"><span class="pic" style="background:#eadcff"><img src="img/familia/musuko.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">むすこ</td><td class="romaji">musuko</td><td class="spanish">(mi) hijo</td></tr>
 <tr><td class="ico"><span class="pic" style="background:#e0f5d8"><img src="img/familia/musume.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">むすめ</td><td class="romaji">musume</td><td class="spanish">(mi) hija</td></tr>
@@ -430,8 +445,42 @@ html { scroll-behavior: smooth; }
 <tr><td class="ico"><span class="pic" style="background:#ffe0cc"><img src="img/familia/oshutome-san.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">おしゅうとめさん</td><td class="romaji">oshūtome-san</td><td class="spanish">suegra (de otra persona)</td></tr>
 <tr><td class="ico"><span class="pic" style="background:#ffe0cc"><img src="img/familia/musumemuko.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">むすめむこ</td><td class="romaji">musumemuko</td><td class="spanish">yerno</td></tr>
 <tr><td class="ico"><span class="pic" style="background:#d9e8ff"><img src="img/familia/yome.webp" alt="" loading="lazy" width="58" height="58"></span></td><td class="japanese">よめ</td><td class="romaji">yome</td><td class="spanish">nuera</td></tr>
+<tr><td class="ico"></td><td class="japanese">ぎりのあね</td><td class="romaji">giri no ane</td><td class="spanish">(mi) cuñada (hermana por ley)</td></tr>
+<tr><td class="ico"></td><td class="japanese">ぎりのいもうと</td><td class="romaji">giri no imōto</td><td class="spanish">(mi) cuñada (hermana por ley, menor)</td></tr>
+<tr><td class="ico"></td><td class="japanese">ぎりのあに</td><td class="romaji">giri no ani</td><td class="spanish">(mi) cuñado (hermano por ley)</td></tr>
+<tr><td class="ico"></td><td class="japanese">ぎりのおとうと</td><td class="romaji">giri no otōto</td><td class="spanish">(mi) cuñado (hermano por ley, menor)</td></tr>
+<tr><td class="ico"></td><td class="japanese">ぎりのむすめ</td><td class="romaji">giri no musume</td><td class="spanish">nuera</td></tr>
+<tr><td class="ico"></td><td class="japanese">ぎりのむすこ</td><td class="romaji">giri no musuko</td><td class="spanish">yerno</td></tr>
+<tr><td class="ico"></td><td class="japanese">ぎりのはは</td><td class="romaji">giri no haha</td><td class="spanish">(mi) suegra</td></tr>
+<tr><td class="ico"></td><td class="japanese">ぎりのおかあさん</td><td class="romaji">giri no okāsan</td><td class="spanish">suegra (de otra persona)</td></tr>
+<tr><td class="ico"></td><td class="japanese">ぎりのちち</td><td class="romaji">giri no chichi</td><td class="spanish">(mi) suegro</td></tr>
+<tr><td class="ico"></td><td class="japanese">ぎりのおとうさん</td><td class="romaji">giri no otōsan</td><td class="spanish">suegro (de otra persona)</td></tr>
 </tbody>
 </table>
+</section>
+
+<section class="sheet-section usos" id="usos" style="margin-top:16px">
+<h2 class="section-title">Forma humilde y forma educada</h2>
+<p><b>Forma humilde</b>: para hablar de nuestra propia familia con otras personas (<span class="jp">はは</span>, <span class="jp">ちち</span>…). <b>Forma educada</b>: para hablar de la familia de otra persona y para llamar a nuestros propios familiares (<span class="jp">おかあさん</span>, <span class="jp">おとうさん</span>…).</p>
+
+<div class="subhead">1. Familiares de otra persona (educada) y los nuestros (humilde)</div>
+<table class="word-table left"><colgroup><col style="width:38%"><col style="width:32%"><col></colgroup>
+<thead><tr><th>Japonés</th><th>Rōmaji</th><th>Español</th></tr></thead>
+<tbody>
+<tr><td class="japanese"><b>A:</b>ホセさん、こんにちは。おかあさんはげんきですか。</td><td class="romaji">Hosé-san, konnichiwa. Okāsan wa genki desu ka?</td><td class="spanish">Hola, José. ¿Tu madre está bien?</td></tr>
+<tr><td class="japanese"><b>B:</b>こんにちは。はい、はははげんきです。ミゲルさんのおとうさんは？</td><td class="romaji">Konnichiwa. Hai, haha wa genki desu. Miguel-san no otōsan wa?</td><td class="spanish">Hola. Sí, mi madre está bien. ¿Y tu padre?</td></tr>
+<tr><td class="japanese"><b>A:</b>ちちもげんきです、ありがとうございます。</td><td class="romaji">Chichi mo genki desu, arigatō gozaimasu.</td><td class="spanish">Mi padre también está bien, muchas gracias.</td></tr>
+</tbody></table>
+
+<div class="subhead">2. Llamar o mencionar a nuestros familiares dentro de la familia (educada)</div>
+<table class="word-table left"><colgroup><col style="width:38%"><col style="width:32%"><col></colgroup>
+<thead><tr><th>Japonés</th><th>Rōmaji</th><th>Español</th></tr></thead>
+<tbody>
+<tr><td class="japanese"><b>A:</b>おかあさん、おとうさんはどこですか。</td><td class="romaji">Okāsan, otōsan wa doko desu ka?</td><td class="spanish">Mamá, ¿dónde está papá?</td></tr>
+<tr><td class="japanese"><b>B:</b>おとうさんはあそこですよ。</td><td class="romaji">Otōsan wa asoko desu yo.</td><td class="spanish">Papá está allí.</td></tr>
+</tbody></table>
+
+<p>En resumen, la forma humilde sirve para rebajar nuestro estatus y el de nuestra familia cuando hablamos con otras personas, mientras que con la forma educada ensalzamos a la familia del otro para mostrarle el debido respeto. Al llamar a los miembros de nuestra propia familia ese respeto sigue vigente, por eso no usamos la forma humilde para llamar la atención de nuestros familiares.</p>
 </section>
 </main>
 
@@ -445,13 +494,13 @@ html { scroll-behavior: smooth; }
       .replace(/[\u30a1-\u30f6]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 96); })
       .replace(/\s+/g, " ").trim();
   };
-  var rows = Array.prototype.slice.call(document.querySelectorAll("tbody tr"));
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#tabla tbody tr"));
   var info = rows.map(function (r) { return { r: r, g: !!r.querySelector("td.group"), t: norm(r.textContent) }; });
   var count = document.querySelector(".index .count");
   var total = info.filter(function (i) { return !i.g; }).length;
   var label = count ? count.textContent : "";
   var noun = label.replace(/^\d+\s*/, "");
-  var table = document.querySelector("tbody").closest("table");
+  var table = document.getElementById("tabla");
   var none = document.createElement("p"); none.className = "nores"; none.textContent = "No hay resultados."; none.hidden = true;
   (table.closest(".tablewrap") || table).insertAdjacentElement("afterend", none);
   function run() {
