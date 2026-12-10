@@ -332,7 +332,9 @@ nav a.active {
     <a href="paisesidiomas.html">Países e idiomas</a>
     <a href="profesiones.html">Profesiones</a>
     <a href="numeros.html">Números</a>
+    <a href="contadores.html">Contadores</a>
     <a href="familia.html">Familia</a>
+    <a href="comidas.html">Comidas</a>
     <a href="extras.html">Extras</a>
     <a href="hiragana_practice.html">Práctica hiragana</a>
     <a href="katakana_practice.html">Práctica katakana</a>
@@ -363,19 +365,20 @@ nav a.active {
   <div class="label">Palabras clave</div>
   <a href="#pronombres">Pronombres personales</a>
   <a href="#interrogativos">Interrogativos</a>
-  <a href="#lugar">Demostrativos de lugar</a>
   <a href="#demostrativos">Pronombres demostrativos</a>
+  <a href="#adjetivos">Adjetivos demostrativos</a>
+  <a href="#lugar">Demostrativos de lugar</a>
   <div class="label">Verbos</div>
   <a href="#shimasu">します</a>
   <a href="#dekimasu">できます</a>
+  <a href="#sunde">すんでいます</a>
   <div class="label">Conversación</div>
   <a href="#presentarse">Presentarse</a>
   <div class="label">Sufijos y prefijos</div>
   <a href="#sufijos">Sufijos</a>
   <a href="#prefijos">Prefijos</a>
-  <div class="label">Familia y contadores</div>
+  <div class="label">Familia</div>
   <a href="#familia">Mi familia</a>
-  <a href="#contadores">Contadores 〜にん</a>
   <div class="label">Puntuación</div>
   <a href="#comillas">Comillas 「」</a>
 </aside>
@@ -496,20 +499,29 @@ nav a.active {
   </div>
 
   <div class="two">
-    <section class="sheet-section" id="lugar">
-      <h3 class="section-title">Demostrativos de lugar</h3>
-      <div id="t-lugar"></div>
-      <div class="subhead">Ejemplos</div>
-      <div id="t-lugarEj"></div>
-    </section>
-
     <section class="sheet-section" id="demostrativos">
       <h3 class="section-title">Pronombres demostrativos</h3>
+      <p>Van solos, sin sustantivo detrás: <span class="jp">これ</span> / <span class="jp">それ</span> / <span class="jp">あれ</span> + <span class="jp">は</span>.</p>
       <div id="t-demos"></div>
       <div class="subhead">Ejemplos</div>
       <div id="t-demosEj"></div>
     </section>
+
+    <section class="sheet-section" id="adjetivos">
+      <h3 class="section-title">Adjetivos demostrativos</h3>
+      <p>Siempre van seguidos de un sustantivo: <span class="jp">この</span> / <span class="jp">その</span> / <span class="jp">あの</span> + sustantivo. No pueden ir solos.</p>
+      <div id="t-adjs"></div>
+      <div class="subhead">Ejemplos</div>
+      <div id="t-adjsEj"></div>
+    </section>
   </div>
+
+  <section class="sheet-section" id="lugar">
+    <h3 class="section-title">Demostrativos de lugar</h3>
+    <div id="t-lugar"></div>
+    <div class="subhead">Ejemplos</div>
+    <div id="t-lugarEj"></div>
+  </section>
 </div>
 
 <!-- ===================== VERBOS ===================== -->
@@ -529,6 +541,13 @@ nav a.active {
     <h3 class="section-title">Verbo <span class="jp">できます</span></h3>
     <p>Verbo que se usa para decir que se puede/se sabe hacer algo. Estructura: sustantivo + <span class="jp">が</span> + <span class="jp">できます</span> (en negación se usará <span class="jp">は</span>).</p>
     <div class="groups" id="t-dekimasu"></div>
+  </section>
+
+  <section class="sheet-section" id="sunde">
+    <h3 class="section-title">Verbo <span class="jp">すんでいます</span></h3>
+    <p><span class="jp">すんでいます</span> (sunde imasu) verbo vivir, se usa para decir dónde se vive ahora. Estructura: lugar + <span class="jp">に</span> + <span class="jp">すんでいます</span>; <span class="jp">に</span> (ni) marca el lugar donde se vive.</p>
+    <p>Para preguntar: <span class="jp">どこにすんでいますか。</span></p>
+    <div class="groups" id="t-sunde"></div>
   </section>
 </div>
 
@@ -566,11 +585,11 @@ nav a.active {
   </section>
 </div>
 
-<!-- ===================== FAMILIA Y CONTADORES ===================== -->
+<!-- ===================== FAMILIA ===================== -->
 <div class="group">
   <div class="group-head">
-    <h2>Familia y contadores</h2>
-    <p>Hablar de la familia y contar personas.</p>
+    <h2>Familia</h2>
+    <p>Hablar de la familia.</p>
   </div>
 
   <section class="sheet-section" id="familia">
@@ -578,13 +597,19 @@ nav a.active {
     <p>Cuando se habla de la familia propia se usará la forma humilde; cuando es la ajena, la forma respetuosa (<span class="jp">お-</span> / <span class="jp">-さん</span>).</p>
     <p>Para decir los integrantes de mi familia:</p>
     <div id="t-familia"></div>
+
+    <div class="subhead">Cuántas personas son · <span class="jp">〜にん</span></div>
+    <p>Se usa el contador <span class="jp">-にん</span> (-nin); mira la pestaña <a href="contadores.html">Contadores</a>.</p>
+    <div id="t-famNum"></div>
+
+    <div class="subhead">Quiénes son</div>
+    <p>Para la familia de otra persona se usa la forma respetuosa (<span class="jp">ご-</span>, <span class="jp">お-</span> / <span class="jp">-さん</span>); la persona va siempre al final.</p>
+    <div id="t-famQuien"></div>
+
+    <div class="subhead">Dónde viven · <span class="jp">すんでいます</span></div>
+    <div id="t-famDonde"></div>
   </section>
 
-  <section class="sheet-section" id="contadores">
-    <h3 class="section-title">Contadores · <span class="jp" style="margin-left:0">〜にん</span></h3>
-    <p>Contador de personas: <span class="jp">-にん</span> (-nin). Para preguntar cuántas personas hay: <span class="jp">なんにんですか。</span></p>
-    <div id="t-contadores"></div>
-  </section>
 </div>
 
 <!-- ===================== PUNTUACIÓN ===================== -->
@@ -645,23 +670,25 @@ $('todos', T([
 ], { header: JRE }));
 
 $('interrog', T([
-  ['どこ', 'doko', 'dónde (lugar)'],
-  ['どちら', 'dochira', 'cuál/de dónde (forma educada)'],
-  ['なん', 'nan', 'qué (antes de determinadas palabras)'],
-  ['なに', 'nani', 'qué (preguntar por cosas o información)'],
   ['だれ', 'dare', 'quién (persona)'],
-  ['どなた', 'donata', 'quién (forma educada)'],
-  ['いつ', 'itsu', 'cuándo (momento o fecha)'],
   ['どう', 'dō', 'cómo (manera o estado)'],
-  ['どうして', 'dōshite', 'por qué (motivo)'],
-  ['なぜ', 'naze', 'por qué (motivo, algo más formal)'],
-  ['どれ', 'dore', 'cuál (entre varias opciones)'],
+  ['どちら', 'dochira', 'cuál/de dónde (forma educada)'],
+  ['どこ', 'doko', 'dónde (lugar)'],
+  ['どなた', 'donata', 'quién (forma educada)'],
   ['どの', 'dono', 'cuál (delante de un sustantivo)'],
+  ['どれ', 'dore', 'cuál (entre varias opciones)'],
+  ['どうして', 'dōshite', 'por qué (motivo)'],
   ['いくら', 'ikura', 'cuánto (precio o dinero)'],
   ['いくつ', 'ikutsu', 'cuántos (cantidad)/cuántos años'],
-  ['なんさい', 'nansai', 'cuántos años (edad)'],
+  ['いつ', 'itsu', 'cuándo (momento o fecha)'],
+  ['なん', 'nan', 'qué (antes de determinadas palabras)'],
+  ['なに', 'nani', 'qué (preguntar por cosas o información)'],
   ['なんじ', 'nanji', 'qué hora'],
-  ['なんようび', 'nan\'yōbi', 'qué día de la semana']
+  ['なんにん', 'nannin', 'cuántas personas'],
+  ['なんさい', 'nansai', 'cuántos años (edad)'],
+  ['なんようび', 'nan\'yōbi', 'qué día de la semana'],
+  ['なぜ', 'naze', 'por qué (motivo, algo más formal)'],
+  ['おいくつ', 'oikutsu', 'cuántos años (forma educada)']
 ], { header: JRE }));
 
 $('wa', T([
@@ -717,6 +744,17 @@ $('demosEj', T([
   ['あれはUFOです。', 'Are wa UFO desu.', 'Aquello es un ovni.']
 ]));
 
+$('adjs', T([
+  ['この', 'kono', 'este/esta + sustantivo'],
+  ['その', 'sono', 'ese/esa + sustantivo'],
+  ['あの', 'ano', 'aquel/aquella + sustantivo']
+], { header: JRE }));
+$('adjsEj', T([
+  ['このほんはにほんごのほんです。', 'Kono hon wa nihongo no hon desu.', 'Este libro es de japonés.'],
+  ['そのひとはだれですか。', 'Sono hito wa dare desu ka?', '¿Quién es esa persona?'],
+  ['あのひとはせんせいです。', 'Ano hito wa sensei desu.', 'Aquella persona es profesor/a.']
+]));
+
 $('sufijos', T([
   ['-いん', '-in', 'miembro o trabajador de una institución/organización'],
   ['-か', '-ka', 'especialista o profesional de un campo, artes'],
@@ -750,18 +788,17 @@ $('prefijos', T([
 $('familia', T([
   ['わたしのかぞくは_と_とわたしです。', 'watashi no kazoku wa _ to _ to watashi desu.', '*watashi siempre en último lugar']
 ], { header: JRE }));
-
-$('contadores', T([
-  ['ひとり', 'hitori', 'una persona (irregular)'],
-  ['ふたり', 'futari', 'dos personas (irregular)'],
-  ['さんにん', 'sannin', 'tres personas'],
-  ['よにん', 'yonin', 'cuatro personas (se elimina ん de よん)'],
-  ['ごにん', 'gonin', 'cinco personas'],
-  ['ろくにん', 'rokunin', 'seis personas'],
-  ['ななにん', 'nananin', 'siete personas'],
-  ['はちにん', 'hachinin', 'ocho personas'],
-  ['きゅうにん', 'kyūnin', 'nueve personas'],
-  ['じゅうにん', 'jūnin', 'diez personas']
+$('famNum', T([
+  ['わたしのかぞくはよにんです。', 'watashi no kazoku wa yonin desu.', 'Mi familia somos cuatro personas.'],
+  ['やまださんのごかぞくはさんにんです。', 'Yamada-san no gokazoku wa sannin desu.', 'La familia de Yamada-san son tres personas.']
+], { header: JRE }));
+$('famQuien', T([
+  ['わたしのかぞくははははとちちとわたしです。', 'watashi no kazoku wa haha to chichi to watashi desu.', 'Mi familia es mi madre, mi padre y yo.'],
+  ['やまださんのごかぞくはおかあさんとおとうさんとやまださんです。', 'Yamada-san no gokazoku wa okāsan to otōsan to Yamada-san desu.', 'La familia de Yamada-san es su madre, su padre y Yamada-san.']
+], { header: JRE }));
+$('famDonde', T([
+  ['わたしたちはスペインにすんでいます。', 'watashitachi wa supein ni sunde imasu.', 'Vivimos en España.'],
+  ['やまださんのごかぞくはにほんにすんでいます。', 'Yamada-san no gokazoku wa nihon ni sunde imasu.', 'La familia de Yamada-san vive en Japón.']
 ], { header: JRE }));
 
 $('comillas', T([
@@ -818,6 +855,12 @@ $('wo3', T([
   ['いいえ、わたしはおちゃはのみません。', 'iie, watashi wa ocha wa nomimasen', 'No, yo no bebo té.'],
   ['いいえ、のみません。', 'iie, nomimasen', 'No, no bebo.']
 ], { key: 0 }));
+
+$('sunde',
+  dk('すんでいます', 'sunde imasu', 'vivo/vive en', 'スペインにすんでいます', 'supein ni sunde imasu', 'Vivo en España') +
+  dk('すんでいません', 'sunde imasen', 'no vivo/no vive en', 'にほんにすんでいません', 'nihon ni sunde imasen', 'No vivo en Japón') +
+  dk('すんでいました', 'sunde imashita', 'vivía en', 'にほんにすんでいました', 'nihon ni sunde imashita', 'Vivía en Japón') +
+  dk('すんでいませんでした', 'sunde imasen deshita', 'no vivía en', 'フランスにすんでいませんでした', 'furansu ni sunde imasen deshita', 'No vivía en Francia'));
 
 const pq = (h, hr, he, q, qr, qe) => T([[h, hr, he], [q, qr, qe]], { key: 0 });
 $('presentarse',

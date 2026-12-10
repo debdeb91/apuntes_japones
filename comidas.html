@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>たべもの・のみもの · Comidas y bebidas</title>
+
+<style>
+:root {
+  --bg: #f7f3ec;
+  --paper: #fffdf9;
+  --accent: #7867a8;
+  --pink: #e7a1bd;
+  --pink2: #eac0da;
+  --pale: #ffeef4;
+  --ink: #51484d;
+  --line: #62575d;
+  --muted: #887b82;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 22px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, "Noto Sans JP", sans-serif;
+}
+
+.page {
+  max-width: 1500px;
+  margin: auto;
+  padding: 22px;
+  background: var(--paper);
+  border: 3px solid var(--line);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 4px solid var(--pink);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  margin: 0;
+  color: #8e5871;
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.layout-old {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.charts {
+  display: grid;
+  gap: 16px;
+}
+
+.sheet-section {
+  border: 2px solid var(--line);
+  background: white;
+  padding: 12px;
+}
+
+.section-title {
+  margin: -12px -12px 12px;
+  padding: 8px 12px;
+  background: var(--pink2);
+  font-size: 17px;
+  color: #59434e;
+}
+
+.jp {
+  font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+}
+
+.word-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.word-table th,
+.word-table td {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 7px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.word-table th {
+  background: var(--pale);
+  color: #80536a;
+  font-size: 13px;
+}
+
+.word-table td {
+  background: white;
+  font-size: 14px;
+}
+
+.word-table tbody tr:nth-child(odd) td {
+  background: #fff8fb;
+}
+
+.word-table .japanese {
+  font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+  font-size: 20px;
+  color: #5b4b53;
+}
+
+.word-table .romaji {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .2px;
+}
+
+.word-table .spanish {
+  color: var(--ink);
+}
+
+@media(max-width: 900px) {
+  body { padding: 8px; }
+  .page { padding: 12px; }
+  .layout { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 560px) {
+  .word-table th,
+  .word-table td {
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+
+  .word-table .japanese {
+    font-size: 17px;
+  }
+
+  .word-table .romaji {
+    font-size: 10px;
+  }
+}
+
+@media print {
+  body { padding: 0; background: white; }
+  .page { border: 0; max-width: none; }
+  .layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sheet-section { break-inside: avoid; }
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  padding: 9px 14px;
+  border: 2px solid var(--pink);
+  border-radius: 7px;
+  text-decoration: none;
+  color: #80536a;
+  font-weight: bold;
+  background: var(--pale);
+}
+
+nav a.active {
+  background: var(--pink);
+  color: white;
+}
+
+@media print { nav { display: none; } }
+
+.layout.single { grid-template-columns: minmax(0, 1fr); }
+.word-table.left td { text-align: left; }
+.word-table.left td.japanese { text-align: left; }
+.word-table td.group {
+  background: var(--pink2) !important;
+  color: #59434e;
+  font-weight: bold;
+  text-align: left;
+  padding: 7px 10px;
+}
+.word-table td.group .jp { font-size: 17px; margin-right: 6px; }
+
+html { scroll-behavior: smooth; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.index {
+  position: sticky;
+  top: 14px;
+  max-height: calc(100vh - 28px);
+  overflow: auto;
+  border: 2px solid var(--line);
+  background: white;
+  padding: 12px 14px;
+}
+
+.index h2 {
+  margin: -12px -14px 10px;
+  padding: 8px 12px;
+  background: var(--pink2);
+  font-size: 17px;
+  color: #59434e;
+}
+
+.index .count {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.index .chips {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+  gap: 6px;
+}
+
+.index .chips a {
+  display: block;
+  padding: 7px 4px;
+  border: 2px solid var(--pink);
+  border-radius: 7px;
+  background: var(--pale);
+  color: #80536a;
+  font-weight: bold;
+  font-size: 14px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.index .chips a:hover,
+.index .chips a:focus-visible {
+  background: var(--pink);
+  color: white;
+}
+
+.index .chips small {
+  display: block;
+  font-size: 11px;
+  font-weight: normal;
+  opacity: .85;
+}
+
+.word-table.left td,
+.word-table.left td.japanese { text-align: left; }
+.word-table.left th { text-align: left; }
+.word-table td.group { scroll-margin-top: 14px; }
+
+@media(max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .index { position: static; max-height: none; }
+  .index .chips { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media print {
+  .index { display: none; }
+  .layout { grid-template-columns: 1fr; }
+}
+</style>
+<style>
+[hidden]{display:none!important}
+.side{position:sticky;top:14px;align-self:start}
+.side .search{display:block;width:100%;box-sizing:border-box;padding:9px 11px;margin:0 0 10px;border:2px solid #62575d;border-radius:8px;background:#fff;color:inherit;font:inherit;font-size:14px}
+.side .search:focus{outline:2px solid #e7a1bd;outline-offset:1px}
+.side .index{position:static;max-height:calc(100vh - 78px)}
+.nores{padding:14px;margin:10px 0 0;border:2px dashed #eac0da;border-radius:9px;color:#6b5a63;background:#fff}
+@media(max-width:900px){.side{position:static}.side .index{max-height:none}}
+@media print{.side{display:none}}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<header>
+  <div>
+    <h1>たべもの・のみもの</h1>
+    <p class="subtitle">Comidas y bebidas</p>
+  </div>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="hiragana.html">Hiragana</a>
+    <a href="katakana.html">Katakana</a>
+    <a href="gramatica.html">Gramática</a>
+    <a href="particulas.html">Partículas</a>
+    <a href="expresiones.html">Expresiones</a>
+    <a href="palabras-hiragana.html">Palabras hiragana</a>
+    <a href="palabras-katakana.html">Palabras katakana</a>
+    <a href="paisesidiomas.html">Países e idiomas</a>
+    <a href="profesiones.html">Profesiones</a>
+    <a href="numeros.html">Números</a>
+    <a href="contadores.html">Contadores</a>
+    <a href="familia.html">Familia</a>
+    <a class="active" href="comidas.html">Comidas</a>
+    <a href="extras.html">Extras</a>
+    <a href="hiragana_practice.html">Práctica hiragana</a>
+    <a href="katakana_practice.html">Práctica katakana</a>
+    <a href="palabras.html">Práctica palabras</a>
+    <a href="escritura.html">Escritura</a>
+    <a href="archivos.html">Archivos</a>
+  </nav>
+</header>
+
+<div class="layout">
+
+<div class="side">
+<input class="search" id="q" type="search" placeholder="Buscar…" aria-label="Buscar" autocomplete="off">
+<aside class="index" aria-label="Índice">
+  <h2>Índice</h2>
+  <p class="count">90 palabras y frases</p>
+  <div class="chips" style="--n:2">
+    <a href="#g0">Comida y bebida en general</a>
+    <a href="#g1">Carne y pescado</a>
+    <a href="#g2">Frutas y verduras</a>
+    <a href="#g3">Platos</a>
+    <a href="#g4">Condimentos y dulces</a>
+    <a href="#g5">Leche</a>
+    <a href="#g6">Bebidas sin alcohol</a>
+    <a href="#g7">Alcohol</a>
+    <a href="#g8">Frases de ejemplo</a>
+  </div>
+</aside>
+</div>
+
+<main>
+<section class="sheet-section">
+<h2 class="section-title">Comidas y bebidas · <span class="jp">たべものとのみもの</span></h2>
+
+<table class="word-table left">
+<colgroup><col style="width:34%"><col style="width:28%"><col></colgroup>
+<thead>
+<tr><th>Japonés</th><th>Rōmaji</th><th>Español</th></tr>
+</thead>
+<tbody>
+<tr><td class="group" id="g0" colspan="3">Comida y bebida en general</td></tr>
+<tr><td class="japanese">たべもの</td><td class="romaji">tabemono</td><td class="spanish">comida</td></tr>
+<tr><td class="japanese">のみもの</td><td class="romaji">nomimono</td><td class="spanish">bebida</td></tr>
+<tr><td class="japanese">ごはん</td><td class="romaji">gohan</td><td class="spanish">arroz cocido / comida (en general)</td></tr>
+<tr><td class="japanese">こめ</td><td class="romaji">kome</td><td class="spanish">arroz (el grano, crudo)</td></tr>
+<tr><td class="japanese">パン</td><td class="romaji">pan</td><td class="spanish">pan</td></tr>
+<tr><td class="japanese">たまご</td><td class="romaji">tamago</td><td class="spanish">huevo</td></tr>
+<tr><td class="japanese">チーズ</td><td class="romaji">chīzu</td><td class="spanish">queso</td></tr>
+<tr><td class="japanese">とうふ</td><td class="romaji">tōfu</td><td class="spanish">tofu</td></tr>
+<tr><td class="group" id="g1" colspan="3">Carne y pescado</td></tr>
+<tr><td class="japanese">にく</td><td class="romaji">niku</td><td class="spanish">carne</td></tr>
+<tr><td class="japanese">ぎゅうにく</td><td class="romaji">gyūniku</td><td class="spanish">carne de ternera/vaca</td></tr>
+<tr><td class="japanese">ぶたにく</td><td class="romaji">butaniku</td><td class="spanish">carne de cerdo</td></tr>
+<tr><td class="japanese">とりにく</td><td class="romaji">toriniku</td><td class="spanish">carne de pollo</td></tr>
+<tr><td class="japanese">さかな</td><td class="romaji">sakana</td><td class="spanish">pescado</td></tr>
+<tr><td class="japanese">えび</td><td class="romaji">ebi</td><td class="spanish">gamba/langostino</td></tr>
+<tr><td class="group" id="g2" colspan="3">Frutas y verduras</td></tr>
+<tr><td class="japanese">くだもの</td><td class="romaji">kudamono</td><td class="spanish">fruta(s)</td></tr>
+<tr><td class="japanese">やさい</td><td class="romaji">yasai</td><td class="spanish">verdura(s)</td></tr>
+<tr><td class="japanese">りんご</td><td class="romaji">ringo</td><td class="spanish">manzana</td></tr>
+<tr><td class="japanese">バナナ</td><td class="romaji">banana</td><td class="spanish">plátano</td></tr>
+<tr><td class="japanese">みかん</td><td class="romaji">mikan</td><td class="spanish">mandarina</td></tr>
+<tr><td class="japanese">いちご</td><td class="romaji">ichigo</td><td class="spanish">fresa</td></tr>
+<tr><td class="japanese">ぶどう</td><td class="romaji">budō</td><td class="spanish">uva</td></tr>
+<tr><td class="japanese">すいか</td><td class="romaji">suika</td><td class="spanish">sandía</td></tr>
+<tr><td class="japanese">もも</td><td class="romaji">momo</td><td class="spanish">melocotón</td></tr>
+<tr><td class="japanese">トマト</td><td class="romaji">tomato</td><td class="spanish">tomate</td></tr>
+<tr><td class="japanese">じゃがいも</td><td class="romaji">jagaimo</td><td class="spanish">patata</td></tr>
+<tr><td class="japanese">にんじん</td><td class="romaji">ninjin</td><td class="spanish">zanahoria</td></tr>
+<tr><td class="japanese">たまねぎ</td><td class="romaji">tamanegi</td><td class="spanish">cebolla</td></tr>
+<tr><td class="japanese">きゅうり</td><td class="romaji">kyūri</td><td class="spanish">pepino</td></tr>
+<tr><td class="japanese">キャベツ</td><td class="romaji">kyabetsu</td><td class="spanish">repollo/col</td></tr>
+<tr><td class="group" id="g3" colspan="3">Platos</td></tr>
+<tr><td class="japanese">みそしる</td><td class="romaji">misoshiru</td><td class="spanish">sopa de miso</td></tr>
+<tr><td class="japanese">スープ</td><td class="romaji">sūpu</td><td class="spanish">sopa</td></tr>
+<tr><td class="japanese">おにぎり</td><td class="romaji">onigiri</td><td class="spanish">bola de arroz</td></tr>
+<tr><td class="japanese">すし</td><td class="romaji">sushi</td><td class="spanish">sushi</td></tr>
+<tr><td class="japanese">ラーメン</td><td class="romaji">rāmen</td><td class="spanish">ramen</td></tr>
+<tr><td class="japanese">うどん</td><td class="romaji">udon</td><td class="spanish">udon (fideos gruesos de trigo)</td></tr>
+<tr><td class="japanese">そば</td><td class="romaji">soba</td><td class="spanish">soba (fideos de alforfón)</td></tr>
+<tr><td class="japanese">てんぷら</td><td class="romaji">tenpura</td><td class="spanish">tempura</td></tr>
+<tr><td class="japanese">サラダ</td><td class="romaji">sarada</td><td class="spanish">ensalada</td></tr>
+<tr><td class="japanese">カレー</td><td class="romaji">karē</td><td class="spanish">curry</td></tr>
+<tr><td class="japanese">ピザ</td><td class="romaji">piza</td><td class="spanish">pizza</td></tr>
+<tr><td class="japanese">ハンバーガー</td><td class="romaji">hanbāgā</td><td class="spanish">hamburguesa</td></tr>
+<tr><td class="japanese">サンドイッチ</td><td class="romaji">sandoitchi</td><td class="spanish">sándwich</td></tr>
+<tr><td class="group" id="g4" colspan="3">Condimentos y dulces</td></tr>
+<tr><td class="japanese">しお</td><td class="romaji">shio</td><td class="spanish">sal</td></tr>
+<tr><td class="japanese">さとう</td><td class="romaji">satō</td><td class="spanish">azúcar</td></tr>
+<tr><td class="japanese">しょうゆ</td><td class="romaji">shōyu</td><td class="spanish">salsa de soja</td></tr>
+<tr><td class="japanese">みそ</td><td class="romaji">miso</td><td class="spanish">miso (pasta de soja fermentada)</td></tr>
+<tr><td class="japanese">こしょう</td><td class="romaji">koshō</td><td class="spanish">pimienta</td></tr>
+<tr><td class="japanese">バター</td><td class="romaji">batā</td><td class="spanish">mantequilla</td></tr>
+<tr><td class="japanese">はちみつ</td><td class="romaji">hachimitsu</td><td class="spanish">miel</td></tr>
+<tr><td class="japanese">おかし</td><td class="romaji">okashi</td><td class="spanish">dulces/golosinas</td></tr>
+<tr><td class="japanese">ケーキ</td><td class="romaji">kēki</td><td class="spanish">tarta/pastel</td></tr>
+<tr><td class="japanese">チョコレート</td><td class="romaji">chokorēto</td><td class="spanish">chocolate</td></tr>
+<tr><td class="japanese">アイスクリーム</td><td class="romaji">aisukurīmu</td><td class="spanish">helado</td></tr>
+<tr><td class="group" id="g5" colspan="3">Leche</td></tr>
+<tr><td class="japanese">ぎゅうにゅう</td><td class="romaji">gyūnyū</td><td class="spanish">leche de vaca</td></tr>
+<tr><td class="japanese">ミルク</td><td class="romaji">mirukku</td><td class="spanish">leche (préstamo del inglés)</td></tr>
+<tr><td class="japanese">とうにゅう</td><td class="romaji">tōnyū</td><td class="spanish">leche de soja</td></tr>
+<tr><td class="japanese">アーモンドミルク</td><td class="romaji">āmondo mirukku</td><td class="spanish">leche de almendra</td></tr>
+<tr><td class="japanese">オーツミルク</td><td class="romaji">ōtsu mirukku</td><td class="spanish">leche de avena</td></tr>
+<tr><td class="group" id="g6" colspan="3">Bebidas sin alcohol</td></tr>
+<tr><td class="japanese">みず</td><td class="romaji">mizu</td><td class="spanish">agua</td></tr>
+<tr><td class="japanese">おゆ</td><td class="romaji">oyu</td><td class="spanish">agua caliente</td></tr>
+<tr><td class="japanese">おちゃ</td><td class="romaji">ocha</td><td class="spanish">té</td></tr>
+<tr><td class="japanese">りょくちゃ</td><td class="romaji">ryokucha</td><td class="spanish">té verde</td></tr>
+<tr><td class="japanese">こうちゃ</td><td class="romaji">kōcha</td><td class="spanish">té negro</td></tr>
+<tr><td class="japanese">むぎちゃ</td><td class="romaji">mugicha</td><td class="spanish">té de cebada</td></tr>
+<tr><td class="japanese">コーヒー</td><td class="romaji">kōhī</td><td class="spanish">café</td></tr>
+<tr><td class="japanese">ココア</td><td class="romaji">kokoa</td><td class="spanish">cacao</td></tr>
+<tr><td class="japanese">ジュース</td><td class="romaji">jūsu</td><td class="spanish">zumo/refresco</td></tr>
+<tr><td class="japanese">オレンジジュース</td><td class="romaji">orenji jūsu</td><td class="spanish">zumo de naranja</td></tr>
+<tr><td class="japanese">コーラ</td><td class="romaji">kōra</td><td class="spanish">cola</td></tr>
+<tr><td class="group" id="g7" colspan="3">Alcohol</td></tr>
+<tr><td class="japanese">おさけ</td><td class="romaji">osake</td><td class="spanish">alcohol / sake (en general)</td></tr>
+<tr><td class="japanese">アルコール</td><td class="romaji">arukōru</td><td class="spanish">alcohol (la sustancia)</td></tr>
+<tr><td class="japanese">ビール</td><td class="romaji">bīru</td><td class="spanish">cerveza</td></tr>
+<tr><td class="japanese">ワイン</td><td class="romaji">wain</td><td class="spanish">vino</td></tr>
+<tr><td class="japanese">あかワイン</td><td class="romaji">aka wain</td><td class="spanish">vino tinto</td></tr>
+<tr><td class="japanese">しろワイン</td><td class="romaji">shiro wain</td><td class="spanish">vino blanco</td></tr>
+<tr><td class="japanese">シャンパン</td><td class="romaji">shanpan</td><td class="spanish">champán</td></tr>
+<tr><td class="japanese">にほんしゅ</td><td class="romaji">nihonshu</td><td class="spanish">sake (licor de arroz japonés)</td></tr>
+<tr><td class="japanese">しょうちゅう</td><td class="romaji">shōchū</td><td class="spanish">shōchū (destilado japonés)</td></tr>
+<tr><td class="japanese">ウイスキー</td><td class="romaji">uisukī</td><td class="spanish">whisky</td></tr>
+<tr><td class="japanese">ウォッカ</td><td class="romaji">wokka</td><td class="spanish">vodka</td></tr>
+<tr><td class="japanese">ラム</td><td class="romaji">ramu</td><td class="spanish">ron</td></tr>
+<tr><td class="japanese">ジン</td><td class="romaji">jin</td><td class="spanish">ginebra</td></tr>
+<tr><td class="japanese">カクテル</td><td class="romaji">kakuteru</td><td class="spanish">cóctel</td></tr>
+<tr><td class="group" id="g8" colspan="3">Frases de ejemplo</td></tr>
+<tr><td class="japanese">ごはんをたべます。</td><td class="romaji">gohan wo tabemasu.</td><td class="spanish">como arroz.</td></tr>
+<tr><td class="japanese">パンをたべますか。</td><td class="romaji">pan wo tabemasu ka?</td><td class="spanish">¿comes pan?</td></tr>
+<tr><td class="japanese">さかなはたべません。</td><td class="romaji">sakana wa tabemasen.</td><td class="spanish">no como pescado.</td></tr>
+<tr><td class="japanese">みずをのみます。</td><td class="romaji">mizu wo nomimasu.</td><td class="spanish">bebo agua.</td></tr>
+<tr><td class="japanese">コーヒーはのみません。</td><td class="romaji">kōhī wa nomimasen.</td><td class="spanish">no bebo café.</td></tr>
+<tr><td class="japanese">ビールとワインをのみます。</td><td class="romaji">bīru to wain wo nomimasu.</td><td class="spanish">bebo cerveza y vino.</td></tr>
+<tr><td class="japanese">おさけをのみますか。</td><td class="romaji">osake wo nomimasu ka?</td><td class="spanish">¿bebes alcohol?</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+
+</div>
+</div>
+<script>
+(function () {
+  var q = document.getElementById("q"); if (!q) return;
+  var norm = function (s) {
+    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[\u30a1-\u30f6]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 96); })
+      .replace(/\s+/g, " ").trim();
+  };
+  var rows = Array.prototype.slice.call(document.querySelectorAll("tbody tr"));
+  var info = rows.map(function (r) { return { r: r, g: !!r.querySelector("td.group"), t: norm(r.textContent) }; });
+  var count = document.querySelector(".index .count");
+  var total = info.filter(function (i) { return !i.g; }).length;
+  var label = count ? count.textContent : "";
+  var noun = label.replace(/^\d+\s*/, "");
+  var table = document.querySelector("tbody").closest("table");
+  var none = document.createElement("p"); none.className = "nores"; none.textContent = "No hay resultados."; none.hidden = true;
+  (table.closest(".tablewrap") || table).insertAdjacentElement("afterend", none);
+  function run() {
+    var term = norm(q.value), shown = 0, cur = null, curHas = false;
+    function close() { if (cur) { cur.r.hidden = !curHas; var a = document.querySelector('.index .chips a[href="#' + cur.r.querySelector("td.group").id + '"]'); if (a) a.hidden = !curHas; } }
+    info.forEach(function (i) {
+      if (i.g) { close(); cur = i; curHas = false; return; }
+      var ok = !term || i.t.indexOf(term) !== -1;
+      i.r.hidden = !ok; if (ok) { shown++; curHas = true; }
+    });
+    close();
+    none.hidden = shown !== 0;
+    if (count) count.textContent = term ? shown + " de " + total + " " + noun : label;
+  }
+  q.addEventListener("input", run);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>かぞえかた · Contadores</title>
+
+<style>
+:root {
+  --bg: #f7f3ec;
+  --paper: #fffdf9;
+  --accent: #7867a8;
+  --pink: #e7a1bd;
+  --pink2: #eac0da;
+  --pale: #ffeef4;
+  --ink: #51484d;
+  --line: #62575d;
+  --muted: #887b82;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 22px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, "Noto Sans JP", sans-serif;
+}
+
+.page {
+  max-width: 1500px;
+  margin: auto;
+  padding: 22px;
+  background: var(--paper);
+  border: 3px solid var(--line);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 4px solid var(--pink);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  margin: 0;
+  color: #8e5871;
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.charts {
+  display: grid;
+  gap: 16px;
+}
+
+.sheet-section {
+  border: 2px solid var(--line);
+  background: white;
+  padding: 12px;
+}
+
+.section-title {
+  margin: -12px -12px 12px;
+  padding: 8px 12px;
+  background: var(--pink2);
+  font-size: 17px;
+  color: #59434e;
+}
+
+.jp {
+  font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+}
+
+.word-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.word-table th,
+.word-table td {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 7px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.word-table th {
+  background: var(--pale);
+  color: #80536a;
+  font-size: 13px;
+}
+
+.word-table td {
+  background: white;
+  font-size: 14px;
+}
+
+.word-table tbody tr:nth-child(odd) td {
+  background: #fff8fb;
+}
+
+.word-table .japanese {
+  font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+  font-size: 20px;
+  color: #5b4b53;
+}
+
+.word-table .romaji {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .2px;
+}
+
+.word-table .spanish {
+  color: var(--ink);
+}
+
+@media(max-width: 900px) {
+  body { padding: 8px; }
+  .page { padding: 12px; }
+  .layout { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 560px) {
+  .word-table th,
+  .word-table td {
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+
+  .word-table .japanese {
+    font-size: 17px;
+  }
+
+  .word-table .romaji {
+    font-size: 10px;
+  }
+}
+
+@media print {
+  body { padding: 0; background: white; }
+  .page { border: 0; max-width: none; }
+  .layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sheet-section { break-inside: avoid; }
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  padding: 9px 14px;
+  border: 2px solid var(--pink);
+  border-radius: 7px;
+  text-decoration: none;
+  color: #80536a;
+  font-weight: bold;
+  background: var(--pale);
+}
+
+nav a.active {
+  background: var(--pink);
+  color: white;
+}
+
+@media print { nav { display: none; } }
+.sheet-section p { margin: 7px 0; font-size: 14px; line-height: 1.48; }
+.subhead { margin: 14px 0 8px; padding: 5px 9px; background: var(--pale); border-left: 4px solid var(--pink); font-size: 14px; font-weight: bold; color: #59434e; }
+.word-table tr.key td { background: var(--pale); font-weight: bold; }
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<header>
+  <div>
+    <h1>かぞえかた</h1>
+    <p class="subtitle">Contadores · personas, edad y años</p>
+  </div>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="hiragana.html">Hiragana</a>
+    <a href="katakana.html">Katakana</a>
+    <a href="gramatica.html">Gramática</a>
+    <a href="particulas.html">Partículas</a>
+    <a href="expresiones.html">Expresiones</a>
+    <a href="palabras-hiragana.html">Palabras hiragana</a>
+    <a href="palabras-katakana.html">Palabras katakana</a>
+    <a href="paisesidiomas.html">Países e idiomas</a>
+    <a href="profesiones.html">Profesiones</a>
+    <a href="numeros.html">Números</a>
+    <a class="active" href="contadores.html">Contadores</a>
+    <a href="familia.html">Familia</a>
+    <a href="comidas.html">Comidas</a>
+    <a href="extras.html">Extras</a>
+    <a href="hiragana_practice.html">Práctica hiragana</a>
+    <a href="katakana_practice.html">Práctica katakana</a>
+    <a href="palabras.html">Práctica palabras</a>
+    <a href="escritura.html">Escritura</a>
+    <a href="archivos.html">Archivos</a>
+  </nav>
+</header>
+
+<main class="layout" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
+
+<section class="sheet-section" id="personas">
+<h2 class="section-title">Personas · <span class="jp">〜にん</span></h2>
+<p>Contador de personas: <span class="jp">-にん</span> (-nin).</p>
+<table class="word-table"><thead><tr><th>Hiragana</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
+<tr><td class="japanese">ひとり</td><td class="romaji">hitori</td><td class="spanish">una persona (irregular)</td></tr>
+<tr><td class="japanese">ふたり</td><td class="romaji">futari</td><td class="spanish">dos personas (irregular)</td></tr>
+<tr><td class="japanese">さんにん</td><td class="romaji">sannin</td><td class="spanish">tres personas</td></tr>
+<tr><td class="japanese">よにん</td><td class="romaji">yonin</td><td class="spanish">cuatro personas (se elimina ん de よん)</td></tr>
+<tr><td class="japanese">ごにん</td><td class="romaji">gonin</td><td class="spanish">cinco personas</td></tr>
+<tr><td class="japanese">ろくにん</td><td class="romaji">rokunin</td><td class="spanish">seis personas</td></tr>
+<tr><td class="japanese">ななにん</td><td class="romaji">nananin</td><td class="spanish">siete personas</td></tr>
+<tr><td class="japanese">はちにん</td><td class="romaji">hachinin</td><td class="spanish">ocho personas</td></tr>
+<tr><td class="japanese">きゅうにん</td><td class="romaji">kyūnin</td><td class="spanish">nueve personas</td></tr>
+<tr><td class="japanese">じゅうにん</td><td class="romaji">jūnin</td><td class="spanish">diez personas</td></tr>
+</tbody></table>
+<div class="subhead">Pregunta</div>
+<table class="word-table"><thead><tr><th>Hiragana</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
+<tr class="key"><td class="japanese">なんにんですか。</td><td class="romaji">nannin desu ka?</td><td class="spanish">¿cuántas personas hay?</td></tr>
+</tbody></table>
+</section>
+
+<section class="sheet-section" id="edad">
+<h2 class="section-title">Edad · <span class="jp">〜さい</span></h2>
+<p>Contador de edad: <span class="jp">-さい</span> (-sai).</p>
+<table class="word-table"><thead><tr><th>Hiragana</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
+<tr><td class="japanese">いっさい</td><td class="romaji">issai</td><td class="spanish">un año (irregular)</td></tr>
+<tr><td class="japanese">にさい</td><td class="romaji">nisai</td><td class="spanish">dos años</td></tr>
+<tr><td class="japanese">さんさい</td><td class="romaji">sansai</td><td class="spanish">tres años</td></tr>
+<tr><td class="japanese">よんさい</td><td class="romaji">yonsai</td><td class="spanish">cuatro años</td></tr>
+<tr><td class="japanese">ごさい</td><td class="romaji">gosai</td><td class="spanish">cinco años</td></tr>
+<tr><td class="japanese">ろくさい</td><td class="romaji">rokusai</td><td class="spanish">seis años</td></tr>
+<tr><td class="japanese">ななさい</td><td class="romaji">nanasai</td><td class="spanish">siete años (también しちさい)</td></tr>
+<tr><td class="japanese">はっさい</td><td class="romaji">hassai</td><td class="spanish">ocho años (irregular)</td></tr>
+<tr><td class="japanese">きゅうさい</td><td class="romaji">kyūsai</td><td class="spanish">nueve años</td></tr>
+<tr><td class="japanese">じゅっさい</td><td class="romaji">jussai</td><td class="spanish">diez años (irregular)</td></tr>
+<tr><td class="japanese">はたち</td><td class="romaji">hatachi</td><td class="spanish">veinte años (irregular, sin -さい)</td></tr>
+</tbody></table>
+<div class="subhead">Pregunta</div>
+<table class="word-table"><thead><tr><th>Hiragana</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
+<tr class="key"><td class="japanese">おいくつですか。</td><td class="romaji">oikutsu desu ka?</td><td class="spanish">¿cuántos años tienes? (forma educada)</td></tr>
+<tr><td class="japanese">なんさいですか。</td><td class="romaji">nansai desu ka?</td><td class="spanish">¿cuántos años tienes?</td></tr>
+</tbody></table>
+</section>
+
+<section class="sheet-section" id="anos">
+<h2 class="section-title">Años · <span class="jp">〜ねん</span></h2>
+<p>Contador de años de duración: <span class="jp">-ねん</span> (-nen). No es la edad (para eso se usa <span class="jp">-さい</span>). También sirve para los años del calendario: número + <span class="jp">ねん</span>, por ejemplo <span class="jp">にせんにじゅうろくねん</span> (año 2026).</p>
+<table class="word-table"><thead><tr><th>Hiragana</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
+<tr><td class="japanese">いちねん</td><td class="romaji">ichinen</td><td class="spanish">un año</td></tr>
+<tr><td class="japanese">にねん</td><td class="romaji">ninen</td><td class="spanish">dos años</td></tr>
+<tr><td class="japanese">さんねん</td><td class="romaji">sannen</td><td class="spanish">tres años</td></tr>
+<tr><td class="japanese">よねん</td><td class="romaji">yonen</td><td class="spanish">cuatro años (irregular, no よんねん)</td></tr>
+<tr><td class="japanese">ごねん</td><td class="romaji">gonen</td><td class="spanish">cinco años</td></tr>
+<tr><td class="japanese">ろくねん</td><td class="romaji">rokunen</td><td class="spanish">seis años</td></tr>
+<tr><td class="japanese">ななねん</td><td class="romaji">nananen</td><td class="spanish">siete años (también しちねん)</td></tr>
+<tr><td class="japanese">はちねん</td><td class="romaji">hachinen</td><td class="spanish">ocho años</td></tr>
+<tr><td class="japanese">きゅうねん</td><td class="romaji">kyūnen</td><td class="spanish">nueve años (también くねん)</td></tr>
+<tr><td class="japanese">じゅうねん</td><td class="romaji">jūnen</td><td class="spanish">diez años</td></tr>
+</tbody></table>
+<div class="subhead">Pregunta y ejemplo</div>
+<table class="word-table"><thead><tr><th>Hiragana</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
+<tr class="key"><td class="japanese">なんねんですか。</td><td class="romaji">nannen desu ka?</td><td class="spanish">¿cuántos años? (duración)</td></tr>
+<tr><td class="japanese">なんねんすんでいますか。</td><td class="romaji">nannen sunde imasu ka?</td><td class="spanish">¿cuántos años llevas viviendo (ahí)?</td></tr>
+<tr><td class="japanese">さんねんすんでいます。</td><td class="romaji">sannen sunde imasu.</td><td class="spanish">Llevo tres años viviendo (ahí).</td></tr>
+</tbody></table>
+</section>
+
+</main>
+
+</div>
+</body>
+</html>
