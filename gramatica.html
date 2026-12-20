@@ -308,6 +308,12 @@ nav a.active {
 .nores{padding:14px;margin:10px 0 0;border:2px dashed #eac0da;border-radius:9px;color:#6b5a63;background:#fff}
 @media(max-width:900px){.side{position:static}.side .index{max-height:none}}
 @media print{.side{display:none}}
+.side .index{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e7a1bd #fff}
+.index .pchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:2px 0 4px}
+.index .pchips a{padding:5px 0;text-align:center;border:2px solid var(--pink);border-radius:7px;background:var(--pale);font-size:16px;font-weight:bold;color:#80536a}
+.index .pchips a:hover,.index .pchips a:focus-visible{background:var(--pink);color:#fff;border-color:var(--pink)}
+.index a.on{background:var(--pale);border-left-color:var(--pink);font-weight:bold}
+.index .pchips a.on{background:var(--pink);color:#fff;border-color:var(--pink)}
 </style>
 </head>
 
@@ -356,13 +362,10 @@ nav a.active {
   <a href="#presente">Presente simple</a>
   <a href="#desu">です y じゃない</a>
   <div class="label">Partículas</div>
-  <a href="#wa">は</a>
-  <a href="#ka">か</a>
-  <a href="#no">の</a>
-  <a href="#wo">を</a>
-  <a href="#ga">が</a>
-  <a href="#mo">も</a>
-  <a href="#to">と</a>
+  <div class="pchips">
+    <a href="#wa">は</a><a href="#ka">か</a><a href="#no">の</a><a href="#wo">を</a>
+    <a href="#ga">が</a><a href="#mo">も</a><a href="#to">と</a>
+  </div>
   <div class="label">Palabras clave</div>
   <a href="#pronombres">Pronombres personales</a>
   <a href="#interrogativos">Interrogativos</a>
@@ -373,6 +376,8 @@ nav a.active {
   <a href="#shimasu">します</a>
   <a href="#dekimasu">できます</a>
   <a href="#sunde">すんでいます</a>
+  <div class="label">Adjetivos</div>
+  <a href="#suki">すき</a>
   <div class="label">Conversación</div>
   <a href="#presentarse">Presentarse</a>
   <div class="label">Sufijos y prefijos</div>
@@ -552,6 +557,24 @@ nav a.active {
   </section>
 </div>
 
+<!-- ===================== ADJETIVOS ===================== -->
+<div class="group">
+  <div class="group-head">
+    <h2>Adjetivos</h2>
+    <p>Cómo expresar gustos.</p>
+  </div>
+
+  <section class="sheet-section" id="suki">
+    <h3 class="section-title">Adjetivo <span class="jp">すき</span></h3>
+    <p><span class="jp">すき</span> (suki) significa gustar o que algo te gusta. Se utiliza con <span class="jp">が</span> (ga) para indicar lo que te gusta.</p>
+    <div class="example">SUJETO + <span class="jp">が</span> + <span class="jp">すきです</span></div>
+    <p>En japonés, literalmente expresa algo parecido a «algo es de mi agrado», aunque en español lo traducimos como «me gusta».</p>
+    <p><span class="jp">が</span> cambia por <span class="jp">は</span> cuando la frase es negativa.</p>
+    <p>Es un adjetivo del tipo <span class="jp">な</span>: la <span class="jp">な</span> solo aparece cuando el adjetivo acompaña directamente a un sustantivo.</p>
+    <div id="t-suki"></div>
+  </section>
+</div>
+
 <!-- ===================== CONVERSACIÓN ===================== -->
 <div class="group">
   <div class="group-head">
@@ -674,6 +697,7 @@ $('interrog', T([
   ['だれ', 'dare', 'quién (persona)'],
   ['どう', 'dō', 'cómo (manera o estado)'],
   ['どちら', 'dochira', 'cuál/de dónde (forma educada)'],
+  ['どっち', 'docchi', 'cuál/de dónde'],
   ['どこ', 'doko', 'dónde (lugar)'],
   ['どなた', 'donata', 'quién (forma educada)'],
   ['どの', 'dono', 'cuál (delante de un sustantivo)'],
@@ -751,7 +775,10 @@ $('adjs', T([
   ['あの', 'ano', 'aquel/aquella + sustantivo']
 ], { header: JRE }));
 $('adjsEj', T([
+  ['このはなはなんですか。', 'Kono hana wa nan desu ka?', '¿Qué es esta flor?'],
+  ['このいぬはかわいいです。', 'Kono inu wa kawaii desu.', 'Este perro es bonito.'],
   ['このほんはにほんごのほんです。', 'Kono hon wa nihongo no hon desu.', 'Este libro es de japonés.'],
+  ['そのほんはなんですか。', 'Sono hon wa nan desu ka?', '¿Qué es ese libro?'],
   ['そのひとはだれですか。', 'Sono hito wa dare desu ka?', '¿Quién es esa persona?'],
   ['あのひとはせんせいです。', 'Ano hito wa sensei desu.', 'Aquella persona es profesor/a.']
 ]));
@@ -763,6 +790,7 @@ $('sufijos', T([
   ['-さん', '-san', 'tratamiento de cortesía para personas'],
   ['-じん', '-jin', 'persona de una nacionalidad o procedencia'],
   ['-ご', '-go', 'idioma o lengua'],
+  ['-もの', '-mono', 'cosa/objeto'],
   ['-け', '-ke', 'se añade a un apellido para referirse a toda una familia'],
   ['-せい', '-sei', 'estudiante']
 ], { header: ['Sufijo', 'Rōmaji', 'Significado'] }));
@@ -857,6 +885,14 @@ $('wo3', T([
   ['いいえ、のみません。', 'iie, nomimasen', 'No, no bebo.']
 ], { key: 0 }));
 
+$('suki', T([
+  ['たべものはなにがすきですか。', 'tabemono wa nani ga suki desu ka?', '¿qué comida te gusta?'],
+  ['のみものはなにがすきですか。', 'nomimono wa nani ga suki desu ka?', '¿qué bebida te gusta?'],
+  ['すしがすきです。', 'sushi ga suki desu.', 'me gusta el sushi.'],
+  ['すしはすきじゃないです。', 'sushi wa suki janai desu.', 'no me gusta el sushi.'],
+  ['すしはすきですか。', 'sushi wa suki desu ka?', '¿te gusta el sushi?']
+], { header: JRE }));
+
 $('sunde',
   dk('すんでいます', 'sunde imasu', 'vivo/vive en', 'スペインにすんでいます', 'supein ni sunde imasu', 'Vivo en España') +
   dk('すんでいません', 'sunde imasen', 'no vivo/no vive en', 'にほんにすんでいません', 'nihon ni sunde imasen', 'No vivo en Japón') +
@@ -902,12 +938,34 @@ $('presentarse',
     });
     Array.prototype.slice.call(document.querySelectorAll(".index .label")).forEach(function (l) {
       var n = l.nextElementSibling, has = false;
-      while (n && !n.classList.contains("label")) { if (n.tagName === "A" && !n.hidden) has = true; n = n.nextElementSibling; }
+      while (n && !n.classList.contains("label")) { if ((n.tagName === "A" && !n.hidden) || (n.querySelector && n.querySelector("a:not([hidden])"))) has = true; n = n.nextElementSibling; }
       l.hidden = !!term && !has;
     });
     none.hidden = !term || anyShown;
   }
   q.addEventListener("input", run);
+})();
+</script>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.index a[href^="#"]'));
+  var items = links.map(function (a) {
+    var el = document.getElementById(a.getAttribute("href").slice(1));
+    return { a: a, el: el && (el.classList.contains("sheet-section") ? el : el.closest(".sheet-section")) };
+  }).filter(function (x) { return x.el; });
+  var idx = document.querySelector(".side .index");
+  function spy() {
+    var cur = null;
+    items.forEach(function (x) { if (!x.el.hidden && x.el.getBoundingClientRect().top <= 120) cur = x; });
+    items.forEach(function (x) { x.a.classList.toggle("on", x === cur); });
+    if (cur && idx && idx.scrollHeight > idx.clientHeight) {
+      var r = cur.a.getBoundingClientRect(), b = idx.getBoundingClientRect();
+      if (r.top < b.top + 40 || r.bottom > b.bottom - 10) idx.scrollTop += r.top - b.top - b.height / 2;
+    }
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  window.addEventListener("resize", spy);
+  spy();
 })();
 </script>
 </body>

@@ -298,6 +298,10 @@ html { scroll-behavior: smooth; }
 <style>
 .word-table td.kanji{font-size:34px;line-height:1.2}
 .intro{margin:0 0 14px;padding:10px 12px;border:2px dashed #eac0da;border-radius:9px;background:#ffeef4;color:#6b5a63;font-size:14px;line-height:1.5}
+.index .chips .jp{display:block;font-size:26px;line-height:1.25;margin:0}
+.index .chips a{padding:6px 4px 5px}
+.word-table tr[id]{scroll-margin-top:14px}
+.word-table tr:target td{background:#fff0c2}
 </style>
 </head>
 <body>
@@ -341,6 +345,7 @@ html { scroll-behavior: smooth; }
 <aside class="index" aria-label="Índice">
   <h2>Índice</h2>
   <p class="count">7 kanji</p>
+  <div class="chips" style="--n:2"><a href="#k0"><span class="jp">魚</span><small>pescado</small></a><a href="#k1"><span class="jp">肉</span><small>carne</small></a><a href="#k2"><span class="jp">卵</span><small>huevo</small></a><a href="#k3"><span class="jp">水</span><small>agua</small></a><a href="#k4"><span class="jp">日</span><small>sol</small></a><a href="#k5"><span class="jp">月</span><small>luna</small></a><a href="#k6"><span class="jp">山</span><small>montaña</small></a></div>
 </aside>
 </div>
 
@@ -356,13 +361,13 @@ html { scroll-behavior: smooth; }
 <tr><th>Kanji</th><th>Hiragana</th><th>Rōmaji</th><th>Español</th></tr>
 </thead>
 <tbody>
-<tr><td class="japanese kanji">魚</td><td class="japanese">さかな</td><td class="romaji">sakana</td><td class="spanish">pescado</td></tr>
-<tr><td class="japanese kanji">肉</td><td class="japanese">にく</td><td class="romaji">niku</td><td class="spanish">carne</td></tr>
-<tr><td class="japanese kanji">卵</td><td class="japanese">たまご</td><td class="romaji">tamago</td><td class="spanish">huevo</td></tr>
-<tr><td class="japanese kanji">水</td><td class="japanese">みず</td><td class="romaji">mizu</td><td class="spanish">agua</td></tr>
-<tr><td class="japanese kanji">日</td><td class="japanese">ひ</td><td class="romaji">hi</td><td class="spanish">sol</td></tr>
-<tr><td class="japanese kanji">月</td><td class="japanese">つき</td><td class="romaji">tsuki</td><td class="spanish">luna</td></tr>
-<tr><td class="japanese kanji">山</td><td class="japanese">やま</td><td class="romaji">yama</td><td class="spanish">montaña</td></tr>
+<tr id="k0"><td class="japanese kanji">魚</td><td class="japanese">さかな</td><td class="romaji">sakana</td><td class="spanish">pescado</td></tr>
+<tr id="k1"><td class="japanese kanji">肉</td><td class="japanese">にく</td><td class="romaji">niku</td><td class="spanish">carne</td></tr>
+<tr id="k2"><td class="japanese kanji">卵</td><td class="japanese">たまご</td><td class="romaji">tamago</td><td class="spanish">huevo</td></tr>
+<tr id="k3"><td class="japanese kanji">水</td><td class="japanese">みず</td><td class="romaji">mizu</td><td class="spanish">agua</td></tr>
+<tr id="k4"><td class="japanese kanji">日</td><td class="japanese">ひ</td><td class="romaji">hi</td><td class="spanish">sol</td></tr>
+<tr id="k5"><td class="japanese kanji">月</td><td class="japanese">つき</td><td class="romaji">tsuki</td><td class="spanish">luna</td></tr>
+<tr id="k6"><td class="japanese kanji">山</td><td class="japanese">やま</td><td class="romaji">yama</td><td class="spanish">montaña</td></tr>
 </tbody>
 </table>
 </section>
@@ -401,6 +406,12 @@ html { scroll-behavior: smooth; }
   }
   q.addEventListener("input", run);
 })();
+</script>
+<script>
+(function(){var q=document.getElementById("q");if(!q)return;
+function sync(){Array.prototype.forEach.call(document.querySelectorAll(".index .chips a"),function(a){
+var r=document.getElementById(a.getAttribute("href").slice(1));a.hidden=!!(r&&r.hidden);});}
+q.addEventListener("input",sync);})();
 </script>
 </body>
 </html>
