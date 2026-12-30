@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>こよみ · Días y meses</title>
+
+<style>
+:root {
+  --bg: #f7f3ec;
+  --paper: #fffdf9;
+  --accent: #7867a8;
+  --pink: #e7a1bd;
+  --pink2: #eac0da;
+  --pale: #ffeef4;
+  --ink: #51484d;
+  --line: #62575d;
+  --muted: #887b82;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 22px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, "Noto Sans JP", sans-serif;
+}
+
+.page {
+  max-width: 1500px;
+  margin: auto;
+  padding: 22px;
+  background: var(--paper);
+  border: 3px solid var(--line);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 4px solid var(--pink);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  margin: 0;
+  color: #8e5871;
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.charts {
+  display: grid;
+  gap: 16px;
+}
+
+.sheet-section {
+  border: 2px solid var(--line);
+  background: white;
+  padding: 12px;
+}
+
+.section-title {
+  margin: -12px -12px 12px;
+  padding: 8px 12px;
+  background: var(--pink2);
+  font-size: 17px;
+  color: #59434e;
+}
+
+.jp {
+  font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+}
+
+.word-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.word-table th,
+.word-table td {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 7px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.word-table th {
+  background: var(--pale);
+  color: #80536a;
+  font-size: 13px;
+}
+
+.word-table td {
+  background: white;
+  font-size: 14px;
+}
+
+.word-table tbody tr:nth-child(odd) td {
+  background: #fff8fb;
+}
+
+.word-table .japanese {
+  font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+  font-size: 20px;
+  color: #5b4b53;
+}
+
+.word-table .romaji {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .2px;
+}
+
+.word-table .spanish {
+  color: var(--ink);
+}
+
+@media(max-width: 900px) {
+  body { padding: 8px; }
+  .page { padding: 12px; }
+  .layout { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 560px) {
+  .word-table th,
+  .word-table td {
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+
+  .word-table .japanese {
+    font-size: 17px;
+  }
+
+  .word-table .romaji {
+    font-size: 10px;
+  }
+}
+
+@media print {
+  body { padding: 0; background: white; }
+  .page { border: 0; max-width: none; }
+  .layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sheet-section { break-inside: avoid; }
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  padding: 9px 14px;
+  border: 2px solid var(--pink);
+  border-radius: 7px;
+  text-decoration: none;
+  color: #80536a;
+  font-weight: bold;
+  background: var(--pale);
+}
+
+nav a.active {
+  background: var(--pink);
+  color: white;
+}
+
+@media print { nav { display: none; } }
+.sheet-section p { margin: 7px 0; font-size: 14px; line-height: 1.48; }
+.subhead { margin: 14px 0 8px; padding: 5px 9px; background: var(--pale); border-left: 4px solid var(--pink); font-size: 14px; font-weight: bold; color: #59434e; }
+.word-table tr.key td { background: var(--pale); font-weight: bold; }
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<header>
+  <div>
+    <h1>こよみ</h1>
+    <p class="subtitle">Días, meses, estaciones y momentos del día</p>
+  </div>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="hiragana.html">Hiragana</a>
+    <a href="katakana.html">Katakana</a>
+    <a href="gramatica.html">Gramática</a>
+    <a href="particulas.html">Partículas</a>
+    <a href="expresiones.html">Expresiones</a>
+    <a href="palabras-hiragana.html">Palabras hiragana</a>
+    <a href="palabras-katakana.html">Palabras katakana</a>
+    <a href="paisesidiomas.html">Países e idiomas</a>
+    <a href="profesiones.html">Profesiones</a>
+    <a href="numeros.html">Números</a>
+    <a href="contadores.html">Contadores</a>
+    <a class="active" href="dias-meses.html">Días y meses</a>
+    <a href="familia.html">Familia</a>
+    <a href="comidas.html">Comidas</a>
+    <a href="kanjis.html">Kanjis</a>
+    <a href="extras.html">Extras</a>
+    <a href="hiragana_practice.html">Práctica hiragana</a>
+    <a href="katakana_practice.html">Práctica katakana</a>
+    <a href="palabras.html">Práctica palabras</a>
+    <a href="escritura.html">Escritura</a>
+    <a href="archivos.html">Archivos</a>
+  </nav>
+</header>
+
+<main class="layout" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
+
+<section class="sheet-section" id="dias">
+<h2 class="section-title">Días de la semana</h2>
+<table class="word-table"><thead><tr><th>Japonés</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
+<tr><td class="japanese">月曜日<br>げつようび</td><td class="romaji">getsuyōbi</td><td class="spanish">lunes</td></tr>
+<tr><td class="japanese">火曜日<br>かようび</td><td class="romaji">kayōbi</td><td class="spanish">martes</td></tr>
+<tr><td class="japanese">水曜日<br>すいようび</td><td class="romaji">suiyōbi</td><td class="spanish">miércoles</td></tr>
+<tr><td class="japanese">木曜日<br>もくようび</td><td class="romaji">mokuyōbi</td><td class="spanish">jueves</td></tr>
+<tr><td class="japanese">金曜日<br>きんようび</td><td class="romaji">kin’yōbi</td><td class="spanish">viernes</td></tr>
+<tr><td class="japanese">土曜日<br>どようび</td><td class="romaji">doyōbi</td><td class="spanish">sábado</td></tr>
+<tr><td class="japanese">日曜日<br>にちようび</td><td class="romaji">nichiyōbi</td><td class="spanish">domingo</td></tr>
+</tbody></table>
+</section>
+
+<section class="sheet-section" id="meses">
+<h2 class="section-title">Meses</h2>
+<table class="word-table"><thead><tr><th>Japonés</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
+<tr><td class="japanese">一月<br>いちがつ</td><td class="romaji">ichigatsu</td><td class="spanish">enero</td></tr>
+<tr><td class="japanese">二月<br>にがつ</td><td class="romaji">nigatsu</td><td class="spanish">febrero</td></tr>
+<tr><td class="japanese">三月<br>さんがつ</td><td class="romaji">sangatsu</td><td class="spanish">marzo</td></tr>
+<tr><td class="japanese">四月<br>しがつ</td><td class="romaji">shigatsu</td><td class="spanish">abril</td></tr>
+<tr><td class="japanese">五月<br>ごがつ</td><td class="romaji">gogatsu</td><td class="spanish">mayo</td></tr>
+<tr><td class="japanese">六月<br>ろくがつ</td><td class="romaji">rokugatsu</td><td class="spanish">junio</td></tr>
+<tr><td class="japanese">七月<br>しちがつ</td><td class="romaji">shichigatsu</td><td class="spanish">julio</td></tr>
+<tr><td class="japanese">八月<br>はちがつ</td><td class="romaji">hachigatsu</td><td class="spanish">agosto</td></tr>
+<tr><td class="japanese">九月<br>くがつ</td><td class="romaji">kugatsu</td><td class="spanish">septiembre</td></tr>
+<tr><td class="japanese">十月<br>じゅうがつ</td><td class="romaji">jūgatsu</td><td class="spanish">octubre</td></tr>
+<tr><td class="japanese">十一月<br>じゅういちがつ</td><td class="romaji">jūichigatsu</td><td class="spanish">noviembre</td></tr>
+<tr><td class="japanese">十二月<br>じゅうにがつ</td><td class="romaji">jūnigatsu</td><td class="spanish">diciembre</td></tr>
+</tbody></table>
+</section>
+
+<section class="sheet-section" id="estaciones">
+<h2 class="section-title">Estaciones</h2>
+<table class="word-table"><thead><tr><th>Japonés</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
+<tr><td class="japanese">春<br>はる</td><td class="romaji">haru</td><td class="spanish">primavera</td></tr>
+<tr><td class="japanese">夏<br>なつ</td><td class="romaji">natsu</td><td class="spanish">verano</td></tr>
+<tr><td class="japanese">秋<br>あき</td><td class="romaji">aki</td><td class="spanish">otoño</td></tr>
+<tr><td class="japanese">冬<br>ふゆ</td><td class="romaji">fuyu</td><td class="spanish">invierno</td></tr>
+</tbody></table>
+</section>
+
+<section class="sheet-section" id="momentos">
+<h2 class="section-title">Momentos del día</h2>
+<table class="word-table"><thead><tr><th>Japonés</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
+<tr><td class="japanese">朝日<br>あさひ</td><td class="romaji">asahi</td><td class="spanish">amanecer</td></tr>
+<tr><td class="japanese">朝<br>あさ</td><td class="romaji">asa</td><td class="spanish">mañana</td></tr>
+<tr><td class="japanese">昼<br>ひる</td><td class="romaji">hiru</td><td class="spanish">mediodía</td></tr>
+<tr><td class="japanese">午後<br>ごご</td><td class="romaji">gogo</td><td class="spanish">tarde</td></tr>
+<tr><td class="japanese">夕方<br>ゆうがた</td><td class="romaji">yūgata</td><td class="spanish">atardecer</td></tr>
+<tr><td class="japanese">夜<br>よる</td><td class="romaji">yoru</td><td class="spanish">noche</td></tr>
+<tr><td class="japanese">深夜<br>しんや</td><td class="romaji">shinya</td><td class="spanish">madrugada</td></tr>
+</tbody></table>
+</section>
+
+<section class="sheet-section" id="comidas">
+<h2 class="section-title">Comidas del día</h2>
+<table class="word-table"><thead><tr><th>Japonés</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
+<tr><td class="japanese">朝ごはん<br>あさごはん</td><td class="romaji">asa gohan</td><td class="spanish">desayuno</td></tr>
+<tr><td class="japanese">昼ごはん<br>ひるごはん</td><td class="romaji">hiru gohan</td><td class="spanish">comida</td></tr>
+<tr><td class="japanese">晩ごはん<br>ばんごはん</td><td class="romaji">ban gohan</td><td class="spanish">cena</td></tr>
+<tr><td class="japanese">おやつ</td><td class="romaji">oyatsu</td><td class="spanish">merienda/tentempié</td></tr>
+</tbody></table>
+</section>
+
+</main>
+
+</div>
+</body>
+</html>
