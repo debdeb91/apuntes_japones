@@ -200,6 +200,15 @@ nav a.active {
 .word-table td.japanese{white-space:nowrap;width:1%}
 @media (max-width:600px){.word-table td,.word-table th{padding-left:8px;padding-right:8px}.word-table td.japanese{font-size:1.05rem}.word-table td.romaji,.word-table td.spanish{font-size:.9rem;overflow-wrap:anywhere}}
 </style>
+<style>
+.layout.tres .word-table td,.layout.tres .word-table th{padding-left:4px;padding-right:4px}
+.layout.tres .word-table th,.layout.tres .word-table td.romaji,.layout.tres .word-table td.spanish{white-space:nowrap;overflow-wrap:normal}
+.layout.tres{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.layout.tres .col{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (max-width:1139px){.layout.tres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:379px){.layout.tres .word-table td.japanese{font-size:.95rem}.layout.tres .word-table td.romaji,.layout.tres .word-table td.spanish{font-size:.75rem;white-space:normal;overflow-wrap:anywhere}}
+@media (max-width:759px){.layout.tres{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 
 <body>
@@ -237,21 +246,8 @@ nav a.active {
   </nav>
 </header>
 
-<main class="layout" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
-
-<section class="sheet-section" id="dias">
-<h2 class="section-title">Días de la semana</h2>
-<table class="word-table"><thead><tr><th>Japonés</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
-<tr><td class="japanese">月曜日<br>げつようび</td><td class="romaji">getsuyōbi</td><td class="spanish">lunes</td></tr>
-<tr><td class="japanese">火曜日<br>かようび</td><td class="romaji">kayōbi</td><td class="spanish">martes</td></tr>
-<tr><td class="japanese">水曜日<br>すいようび</td><td class="romaji">suiyōbi</td><td class="spanish">miércoles</td></tr>
-<tr><td class="japanese">木曜日<br>もくようび</td><td class="romaji">mokuyōbi</td><td class="spanish">jueves</td></tr>
-<tr><td class="japanese">金曜日<br>きんようび</td><td class="romaji">kin’yōbi</td><td class="spanish">viernes</td></tr>
-<tr><td class="japanese">土曜日<br>どようび</td><td class="romaji">doyōbi</td><td class="spanish">sábado</td></tr>
-<tr><td class="japanese">日曜日<br>にちようび</td><td class="romaji">nichiyōbi</td><td class="spanish">domingo</td></tr>
-</tbody></table>
-</section>
-
+<main class="layout tres">
+<div class="col">
 <section class="sheet-section" id="meses">
 <h2 class="section-title">Meses</h2>
 <table class="word-table"><thead><tr><th>Japonés</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
@@ -270,26 +266,18 @@ nav a.active {
 </tbody></table>
 </section>
 
-<section class="sheet-section" id="estaciones">
-<h2 class="section-title">Estaciones</h2>
+</div>
+<div class="col">
+<section class="sheet-section" id="dias">
+<h2 class="section-title">Días de la semana</h2>
 <table class="word-table"><thead><tr><th>Japonés</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
-<tr><td class="japanese">春<br>はる</td><td class="romaji">haru</td><td class="spanish">primavera</td></tr>
-<tr><td class="japanese">夏<br>なつ</td><td class="romaji">natsu</td><td class="spanish">verano</td></tr>
-<tr><td class="japanese">秋<br>あき</td><td class="romaji">aki</td><td class="spanish">otoño</td></tr>
-<tr><td class="japanese">冬<br>ふゆ</td><td class="romaji">fuyu</td><td class="spanish">invierno</td></tr>
-</tbody></table>
-</section>
-
-<section class="sheet-section" id="momentos">
-<h2 class="section-title">Momentos del día</h2>
-<table class="word-table"><thead><tr><th>Japonés</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
-<tr><td class="japanese">朝日<br>あさひ</td><td class="romaji">asahi</td><td class="spanish">amanecer</td></tr>
-<tr><td class="japanese">朝<br>あさ</td><td class="romaji">asa</td><td class="spanish">mañana</td></tr>
-<tr><td class="japanese">昼<br>ひる</td><td class="romaji">hiru</td><td class="spanish">mediodía</td></tr>
-<tr><td class="japanese">午後<br>ごご</td><td class="romaji">gogo</td><td class="spanish">tarde</td></tr>
-<tr><td class="japanese">夕方<br>ゆうがた</td><td class="romaji">yūgata</td><td class="spanish">atardecer</td></tr>
-<tr><td class="japanese">夜<br>よる</td><td class="romaji">yoru</td><td class="spanish">noche</td></tr>
-<tr><td class="japanese">深夜<br>しんや</td><td class="romaji">shinya</td><td class="spanish">madrugada</td></tr>
+<tr><td class="japanese">月曜日<br>げつようび</td><td class="romaji">getsuyōbi</td><td class="spanish">lunes</td></tr>
+<tr><td class="japanese">火曜日<br>かようび</td><td class="romaji">kayōbi</td><td class="spanish">martes</td></tr>
+<tr><td class="japanese">水曜日<br>すいようび</td><td class="romaji">suiyōbi</td><td class="spanish">miércoles</td></tr>
+<tr><td class="japanese">木曜日<br>もくようび</td><td class="romaji">mokuyōbi</td><td class="spanish">jueves</td></tr>
+<tr><td class="japanese">金曜日<br>きんようび</td><td class="romaji">kin’yōbi</td><td class="spanish">viernes</td></tr>
+<tr><td class="japanese">土曜日<br>どようび</td><td class="romaji">doyōbi</td><td class="spanish">sábado</td></tr>
+<tr><td class="japanese">日曜日<br>にちようび</td><td class="romaji">nichiyōbi</td><td class="spanish">domingo</td></tr>
 </tbody></table>
 </section>
 
@@ -303,6 +291,32 @@ nav a.active {
 </tbody></table>
 </section>
 
+</div>
+<div class="col">
+<section class="sheet-section" id="momentos">
+<h2 class="section-title">Momentos del día</h2>
+<table class="word-table"><thead><tr><th>Japonés</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
+<tr><td class="japanese">朝日<br>あさひ</td><td class="romaji">asahi</td><td class="spanish">amanecer</td></tr>
+<tr><td class="japanese">朝<br>あさ</td><td class="romaji">asa</td><td class="spanish">mañana</td></tr>
+<tr><td class="japanese">昼<br>ひる</td><td class="romaji">hiru</td><td class="spanish">mediodía</td></tr>
+<tr><td class="japanese">午後<br>ごご</td><td class="romaji">gogo</td><td class="spanish">tarde</td></tr>
+<tr><td class="japanese">夕方<br>ゆうがた</td><td class="romaji">yūgata</td><td class="spanish">atardecer</td></tr>
+<tr><td class="japanese">夜<br>よる</td><td class="romaji">yoru</td><td class="spanish">noche</td></tr>
+<tr><td class="japanese">深夜<br>しんや</td><td class="romaji">shinya</td><td class="spanish">madrugada</td></tr>
+</tbody></table>
+</section>
+
+<section class="sheet-section" id="estaciones">
+<h2 class="section-title">Estaciones</h2>
+<table class="word-table"><thead><tr><th>Japonés</th><th>Rōmaji</th><th>Español</th></tr></thead><tbody>
+<tr><td class="japanese">春<br>はる</td><td class="romaji">haru</td><td class="spanish">primavera</td></tr>
+<tr><td class="japanese">夏<br>なつ</td><td class="romaji">natsu</td><td class="spanish">verano</td></tr>
+<tr><td class="japanese">秋<br>あき</td><td class="romaji">aki</td><td class="spanish">otoño</td></tr>
+<tr><td class="japanese">冬<br>ふゆ</td><td class="romaji">fuyu</td><td class="spanish">invierno</td></tr>
+</tbody></table>
+</section>
+
+</div>
 </main>
 
 </div>
