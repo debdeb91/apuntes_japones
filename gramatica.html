@@ -389,6 +389,8 @@ nav a.active {
   <div class="label">Comer y beber</div>
   <a href="#tabenomi">たべます / のみます</a>
   <a href="#frecuencia">Frecuencia</a>
+  <div class="label">La hora</div>
+  <a href="#horas">Las horas</a>
   <div class="label">Puntuación</div>
   <a href="#comillas">Comillas 「」</a>
 </aside>
@@ -644,6 +646,13 @@ nav a.active {
 <div class="group-head"><h2>Comer, beber y frecuencia</h2></div>
 <section class="sheet-section" id="tabenomi"><h3 class="section-title">たべます / のみます</h3><p>Complemento + を + verbo (en negación se usa は).</p><div id="t-tabenomi"></div></section>
 <section class="sheet-section" id="frecuencia"><h3 class="section-title">Adverbios de frecuencia</h3><div id="t-frecuencia"></div></section>
+</div>
+
+<div class="group">
+<div class="group-head"><h2>La hora</h2></div>
+<section class="sheet-section" id="horas"><h3 class="section-title">Las horas · 〜じ</h3>
+<p><span class="jp">ごぜん</span> (gozen, a. m.) o <span class="jp">ごご</span> (gogo, p. m.) van delante de la hora. Para decir <b>a qué hora</b> pasa algo se usa <span class="jp">に</span>. Todas las horas y minutos están en <a href="contadores.html#horas">Contadores</a>.</p>
+<div id="t-horas"></div></section>
 </div>
 
 <!-- ===================== PUNTUACIÓN ===================== -->
@@ -906,6 +915,7 @@ $('tabenomi', T([
 $('frecuencia', T([
 ['いつも','itsumo','siempre'],['よく','yoku','a menudo'],['ときどき','tokidoki','a veces'],['あまり','amari','casi nunca'],['ぜんぜん','zenzen','nunca']
 ], { header: JRE }));
+$('horas', T([["ごごよじです。", "gogo yoji desu", "son las 4 de la tarde"], ["いまなんじですか。", "ima nanji desu ka?", "¿qué hora es?"], ["しちじにおきます。", "shichiji ni okimasu", "me levanto a las siete"]], { header: JRE }));
 $('suki', T([
   ['たべものはなにがすきですか。', 'tabemono wa nani ga suki desu ka?', '¿qué comida te gusta?'],
   ['のみものはなにがすきですか。', 'nomimono wa nani ga suki desu ka?', '¿qué bebida te gusta?'],
