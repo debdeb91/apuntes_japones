@@ -545,7 +545,7 @@ nav a.active {
 
   <section class="sheet-section" id="shimasu">
     <h3 class="section-title">Verbo <span class="jp">します</span></h3>
-    <p>Verbo hacer. Se usa como sustantivo + <span class="jp">を</span> + verbo; <span class="jp">を</span> toma la función de complemento directo (en negación se puede usar <span class="jp">は</span>).</p>
+    <p>Verbo hacer. Se usa como sustantivo + <span class="jp">を</span> + verbo; <span class="jp">を</span> toma la función de complemento directo (en negativo, <span class="jp">を</span> suele cambiar a <span class="jp">は</span>).</p>
     <div class="groups" id="t-shimasu"></div>
   </section>
 
@@ -644,7 +644,7 @@ nav a.active {
 
 <div class="group">
 <div class="group-head"><h2>Comer, beber y frecuencia</h2></div>
-<section class="sheet-section" id="tabenomi"><h3 class="section-title">たべます / のみます</h3><p>Complemento + を + verbo (en negación se usa は).</p><div id="t-tabenomi"></div></section>
+<section class="sheet-section" id="tabenomi"><h3 class="section-title">たべます / のみます</h3><p>Complemento + を + verbo (en negativo, を suele cambiar a は).</p><div id="t-tabenomi"></div></section>
 <section class="sheet-section" id="frecuencia"><h3 class="section-title">Adverbios de frecuencia</h3><div id="t-frecuencia"></div></section>
 </div>
 
@@ -868,9 +868,9 @@ $('noAn', T([
 
 const sh4 = (n, nr, forms) => T([
   [n + 'をします', nr + ' wo shimasu', forms[0]],
-  [n + 'をしません', nr + ' wo shimasen', forms[1]],
+  [n + 'はしません', nr + ' wa shimasen', forms[1]],
   [n + 'をしました', nr + ' wo shimashita', forms[2]],
-  [n + 'をしませんでした', nr + ' wo shimasen deshita', forms[3]]
+  [n + 'はしませんでした', nr + ' wa shimasen deshita', forms[3]]
 ], { key: 0 });
 $('shimasu',
   sh4('スポーツ', 'supōtsu', ['hacer deporte', 'no hacer deporte', 'hice deporte', 'no hice deporte']) +
