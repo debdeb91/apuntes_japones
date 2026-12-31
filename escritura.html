@@ -78,6 +78,12 @@ footer{margin-top:24px;color:var(--muted);font-size:12px}
  header,.wcontrols,.wnote,.wnav{display:none}.wsheet{border:0;padding:0}.wkana{break-inside:avoid}
  .wcell{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
+<style>
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.ptabs a{padding:8px 14px;border:2px solid #e8a0bc;border-radius:999px;text-decoration:none;color:#7d5266;background:#fff;font-weight:700}
+.ptabs a.on{background:#e8a0bc;color:#fff}
+@media print{.ptabs{display:none}}
+</style>
 </head>
 <body>
 <div class="page">
@@ -99,12 +105,10 @@ footer{margin-top:24px;color:var(--muted);font-size:12px}
     <a href="comidas.html">Comidas</a>
     <a href="kanjis.html">Kanjis</a>
     <a href="extras.html">Extras</a>
-    <a href="hiragana_practice.html">Práctica hiragana</a>
-    <a href="katakana_practice.html">Práctica katakana</a>
-    <a href="palabras.html">Práctica palabras</a>
-    <a class="active" href="escritura.html">Escritura</a>
+    <a class="active" href="practica.html">Práctica</a>
     <a href="archivos.html">Archivos</a>
   </nav></header>
+<div class="ptabs"><a href="hiragana_practice.html">Hiragana</a><a href="katakana_practice.html">Katakana</a><a href="palabras.html">Palabras</a><a href="escritura.html" class="on" aria-current="page">Hoja de escritura</a></div>
 
 <div class="wcontrols">
   <label for="script">Silabario:</label>

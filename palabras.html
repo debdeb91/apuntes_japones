@@ -47,7 +47,13 @@ footer{margin-top:24px;color:var(--muted);font-size:12px}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:950px){.grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:900px){body{padding:8px}.page{padding:12px}}
-</style></head>
+</style><style>
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.ptabs a{padding:8px 14px;border:2px solid #e8a0bc;border-radius:999px;text-decoration:none;color:#7d5266;background:#fff;font-weight:700}
+.ptabs a.on{background:#e8a0bc;color:#fff}
+@media print{.ptabs{display:none}}
+</style>
+</head>
 <body><div class="page">
 <header><div><h1>ことば</h1><p class="subtitle">Palabras, expresiones y frases · práctica</p></div><nav>
     <a href="index.html">Inicio</a>
@@ -67,12 +73,10 @@ footer{margin-top:24px;color:var(--muted);font-size:12px}
     <a href="comidas.html">Comidas</a>
     <a href="kanjis.html">Kanjis</a>
     <a href="extras.html">Extras</a>
-    <a href="hiragana_practice.html">Práctica hiragana</a>
-    <a href="katakana_practice.html">Práctica katakana</a>
-    <a class="active" href="palabras.html">Práctica palabras</a>
-    <a href="escritura.html">Escritura</a>
+    <a class="active" href="practica.html">Práctica</a>
     <a href="archivos.html">Archivos</a>
   </nav></header>
+<div class="ptabs"><a href="hiragana_practice.html">Hiragana</a><a href="katakana_practice.html">Katakana</a><a href="palabras.html" class="on" aria-current="page">Palabras</a><a href="escritura.html">Hoja de escritura</a></div>
 <div class="controls"><label for="scope">Contenido:</label><select id="scope"></select><button class="primary" id="newSheet">Nueva ficha aleatoria</button><button id="clearAll">Borrar todo</button><button id="revealAll">Mostrar respuestas</button></div>
 <p class="note">Escribe con el Apple Pencil en la casilla vacía y pulsa «Ver respuesta» para comprobar. La pista sale al azar en japonés o en romaji.</p>
 <main id="sheet"></main>
